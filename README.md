@@ -15,6 +15,15 @@ enough for your task and no bigger.
 **It is a website: nothing to install, and nothing is read from your computer.** You choose your computer
 (a Mac: chip and memory; a Windows PC: graphics card and its memory); everything else comes from our data files.
 
+## What we measured ourselves
+
+Ollama runs a model in one of two ways, MLX (Apple's engine, on Macs only) or llama.cpp, and the two handle the context
+length differently. With Ollama's default context length of 4,096 tokens, the **MLX build** of Gemma 4 12B read inputs
+of up to 20,665 tokens and answered all 8 questions correctly (2 runs each). The **llama.cpp build** (a GGUF file from
+Unsloth) rejected every one of the same inputs with an error, and answered all 8 correctly once num_ctx was raised to
+32,768. This is why the website gives a num_ctx only for llama.cpp models. Measured on one M4 Mac with 16 GB; data and
+scripts in [`experiments/`](experiments/README.md#main-finding-llamacpp-and-mlx-handle-num_ctx-differently).
+
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
 > use. NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER) tests models with synthetic tasks
 > (such as finding facts in long text) and calls the longest length where a model still scores above
