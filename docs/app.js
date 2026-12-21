@@ -641,9 +641,16 @@ function commandBox(model, numCtx, kvType) {
         "它会检查 Ollama 是否已安装并在运行，然后下载模型。")
     : L(`It checks that Ollama is installed and running, downloads the model, and makes a copy named ${name} with the context length set to ${num(numCtx)} (Ollama calls this setting num_ctx), so you do not have to set it again.`,
         `它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个名为 ${name}、上下文长度为 ${num(numCtx)} 的副本（Ollama 里这个设置叫 num_ctx），以后就不用再设置了。`);
-  const kvWarn = kvType && kvType !== "f16"
-    ? `<div class="kv-warn">${L(`This setting also needs a ${esc(kvType)} KV cache. The command does not change it, because it is a setting of the whole of Ollama (all models). Set it with the manual steps below.`,
-                                 `这个设置还需要 ${esc(kvType)} KV 缓存。命令不会改它，因为这是整个 Ollama 的设置（对所有模型都有效）。请按下面的手动步骤设置。`)}</div>` : "";
+  // When the plan needs a q8_0 or q4_0 KV cache, setting it becomes its own step, before the main command:
+  // it is a setting of the whole of Ollama, so it is not part of the main command.
+  const kv = kvType && kvType !== "f16" ? kvType : null;
+  const kvSet = (name, value) => `[Environment]::SetEnvironmentVariable('${name}', ${value}, 'User')`;
+  const kvCmd = !kv ? "" : win
+    ? `${kvSet("OLLAMA_FLASH_ATTENTION", "'1'")}\n${kvSet("OLLAMA_KV_CACHE_TYPE", `'${kv}'`)}`
+    : `launchctl setenv OLLAMA_FLASH_ATTENTION 1; launchctl setenv OLLAMA_KV_CACHE_TYPE ${kv}; osascript -e 'quit app "Ollama"'; sleep 3; open -a Ollama; sleep 5`;
+  const kvUndo = !kv ? "" : win
+    ? `${kvSet("OLLAMA_FLASH_ATTENTION", "$null")}\n${kvSet("OLLAMA_KV_CACHE_TYPE", "$null")}`
+    : `launchctl unsetenv OLLAMA_FLASH_ATTENTION; launchctl unsetenv OLLAMA_KV_CACHE_TYPE; osascript -e 'quit app "Ollama"'; sleep 3; open -a Ollama`;
   const open = win
     ? { title: L("Open PowerShell", "打开 PowerShell"),
         text: L(`Click the <strong>Start</strong> menu, type <strong>PowerShell</strong> and press ${key("Enter")}. If you have only just installed Ollama, open a new PowerShell window.`,
@@ -660,13 +667,34 @@ function commandBox(model, numCtx, kvType) {
                  `它会下载模型${gbText ? `（${gbText}）` : ""}，可能要等一会儿。看到<strong>完成</strong>两个字就好了。`);
   const untested = win ? `<p class="small muted">${L("We have not tried this command on a Windows PC yet.", "我们还没有在 Windows 电脑上试过这条命令。")}</p>` : "";
   const step = (title, body) => `<li><div class="st">${title}</div>${body}</li>`;
-  return `<h4 class="cmd-title">${L(`Set it up on your ${win ? "Windows PC" : "Mac"}: 4 steps`, `在你的 ${win ? "Windows 电脑" : "Mac"} 上设置：4 步`)}</h4>${kvWarn}
+  const kvStep = !kv ? "" : step(L(`Set a ${esc(kv)} KV cache`, `设置 ${esc(kv)} KV 缓存`),
+      `<p>${L(`This context length only fits if Ollama stores its KV cache as ${esc(kv)}, in less memory. This is a setting of the whole of Ollama: it applies to all your models.`,
+              `这个上下文长度要让 Ollama 用 ${esc(kv)} 格式存 KV 缓存才放得下，这样占的内存更少。这是整个 Ollama 的设置，对你所有的模型都有效。`)}</p>
+       <button type="button" class="copy-main" data-copy="${esc(kvCmd)}">${L("Copy the command", "复制命令")}</button>
+       <p>${paste} ` + (win
+         ? L("Then quit Ollama from its icon in the taskbar (bottom right) and open it again from the Start menu.",
+             "然后在任务栏右下角的 Ollama 图标上退出 Ollama，再从开始菜单重新打开它。")
+         : L("It quits Ollama and opens it again with the new setting. Wait until it returns.",
+             "它会退出 Ollama，再用新的设置重新打开。等它运行完。")) + `</p>
+       <p class="small muted">${win
+         ? L("The setting stays until you undo it.", "这个设置会一直保留，直到你还原它。")
+         : L("The setting stays until you restart the Mac; after a restart, do this step again.", "这个设置在重启 Mac 之前一直有效；重启 Mac 后要再做一次这一步。")} ${L(`It may lower answer quality on long inputs, and its memory figures have not been measured yet.`, `长输入时可能降低回答质量，它的内存数字也还没有实测验证。`)}</p>${untested}
+       <details class="cmd-more"><summary>${L("See the command, and how to undo it", "看看这条命令，以及怎么还原")}</summary>
+         <pre>${esc(kvCmd)}</pre><p class="small">${L("To undo it, run:", "还原时运行：")}</p><pre>${esc(kvUndo)}</pre>${win
+           ? `<p class="small">${L("Then quit and reopen Ollama in the same way.", "然后同样退出并重新打开 Ollama。")}</p>` : ""}</details>`);
+  const nSteps = kv ? 5 : 4;
+  const again = kv
+    ? (win ? L("Type /bye to leave. Next time you only need steps 2 and 5.", "输入 /bye 退出。下次只要做第 2 步和第 5 步。")
+           : L("Type /bye to leave. Next time you only need steps 2 and 5 (and step 3 again after restarting the Mac).", "输入 /bye 退出。下次只要做第 2 步和第 5 步（重启 Mac 后还要再做第 3 步）。"))
+    : L("Type /bye to leave. Next time you only need steps 2 and 4.", "输入 /bye 退出。下次只要做第 2 步和第 4 步。");
+  return `<h4 class="cmd-title">${L(`Set it up on your ${win ? "Windows PC" : "Mac"}: ${nSteps} steps`, `在你的 ${win ? "Windows 电脑" : "Mac"} 上设置：${nSteps} 步`)}</h4>
     <ol class="setup-steps">` +
     step(L("Install Ollama", "安装 Ollama"),
       `<p>${L("Ollama is the app that runs the model. Install it and open it once. Already have it? Just make sure it is open.",
               "Ollama 是用来运行模型的软件。安装后打开一次。已经装过的话，确认它开着就行。")}</p>
        <a class="btn-link" href="https://ollama.com/download" target="_blank" rel="noopener">${L("Download Ollama", "下载 Ollama")} &#8599;</a>`) +
     step(open.title, `<p>${open.text}</p>`) +
+    kvStep +
     step(L("Copy this command and paste it there", "复制这条命令，粘贴进去"),
       `<button type="button" class="copy-main" data-copy="${esc(cmd)}">${L("Copy the command", "复制命令")}</button>
        <p>${paste} ${wait}</p>${untested}
@@ -675,7 +703,7 @@ function commandBox(model, numCtx, kvType) {
     step(L("Start chatting", "开始聊天"),
       `<p>${L("In the same window, run this, then type your question:", "在同一个窗口里运行下面这条，然后直接输入你的问题：")}</p>
        <div class="run-line"><code>${esc(run)}</code><button type="button" class="secondary" data-copy="${esc(run)}">${L("Copy", "复制")}</button></div>
-       <p class="small muted">${L("Type /bye to leave. Next time you only need steps 2 and 4.", "输入 /bye 退出。下次只要做第 2 步和第 4 步。")}</p>`) +
+       <p class="small muted">${again}</p>`) +
     `</ol>`;
 }
 
@@ -691,7 +719,7 @@ function renderRecommendation(r) {
       <p style="margin:4px 0 0">${esc(recText(r))} ${L(`Memory: about ${gb(r.total_gb)} in total (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).`,
                                                      `内存：总共约 ${gb(r.total_gb)}（KV 缓存 ${gb(r.kv_gb)}，${esc(r.kv_type)}）。`)}</p>
       ${commandBox(selectedModel().ollama_name, r.num_ctx, r.kv_type)}
-      <details${r.kv_type !== "f16" ? " open" : ""}><summary>${L("Don't want to use the command? Set it by hand", "不想用命令？手动设置")}</summary><div class="steps">${steps}</div></details></div>`;
+      <details><summary>${L("Don't want to use the command? Set it by hand", "不想用命令？手动设置")}</summary><div class="steps">${steps}</div></details></div>`;
 }
 
 // ---------- "Not sure?" help: how to find the chip and memory, or the graphics card ----------
