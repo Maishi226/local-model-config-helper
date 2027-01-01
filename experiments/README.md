@@ -26,7 +26,7 @@ not as general results.
 | `week4_window_memory/` | 2026-11-28 | How does memory change with the window size, and with the input length at a fixed 16K window? | the same models plus hf.co Qwen3.5 9B GGUF | Background for llama.cpp vs MLX memory behaviour |
 | `week4_runner_defaults_gemma4-12b/` | 2026-12-03/04 | Same model (Gemma 4 12B) in three runners with default settings: Ollama MLX, Ollama GGUF, llama-server | Gemma 4 12B | Background: default num_ctx differs by runner |
 | `week4_ruler/` | 2026-12-02 | RULER on Gemma 4 12B (Unsloth Q4_K_M), 2K to 16K | Gemma 4 12B | Background only |
-| `lmstudio_mlx/` | 2027-01-01 | Does LM Studio's context length setting matter for MLX models? Does the KV formula hold for its GGUF models? | Qwen3.5 4B (MLX), Llama 3.2 3B (GGUF), one run per setting | LM Studio's MLX models get a context length on the website. The "0 of 3 codes" results are not wrong answers: the model was still thinking at the script's limit of 2,500 tokens |
+| `lmstudio_mlx/` | 2027-01-01 | Does LM Studio's context length setting matter for MLX models? Does the KV formula hold for its GGUF models, also with a q8_0 or q4_0 KV cache? | Qwen3.5 4B (MLX), Llama 3.2 3B (GGUF), one run per setting | LM Studio's MLX models get a context length on the website. The "0 of 3 codes" results are not wrong answers: the model was still thinking at the script's limit of 2,500 tokens. `kv_cache_test.py`: q8_0 and q4_0 saved 0.85 and 1.28 GiB (formula: 0.82 and 1.26) |
 
 ## Main finding: llama.cpp and MLX handle num_ctx differently
 

@@ -136,8 +136,9 @@ worked out from the bandwidth; we have not tested a Windows PC.
   measurements (one M4, 16 GB) where we have them; above about 8K tokens MLX memory did not follow the
   formula.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
-  each. In LM Studio one of them was checked too (Llama 3.2 3B, 4K and 16K tokens: 1.32 GiB more, the formula says 1.31). It was not
-  checked in llama.cpp itself.
+  each. In LM Studio one of them was checked too (Llama 3.2 3B, 4K and 16K tokens: 1.32 GiB more, the formula says 1.31), also
+  with a smaller KV cache (16K tokens: q8_0 used 0.85 GiB less than f16 and q4_0 1.28 GiB less; the formula says 0.82 and 1.26).
+  It was not checked in llama.cpp itself.
 - **Our score is only a guide, and it does not decide fit.** It is computed in advance for every Mac and graphics card
   ([`model_rank/`](model_rank/), uses public benchmark results merged by whichllm); models without a
   benchmark result are not scored, and it is not yet checked against our own tests.
