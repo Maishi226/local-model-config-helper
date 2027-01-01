@@ -1,4 +1,4 @@
-"""Our model ranking for every graphics card in ../data/windows_hardware/ (Windows PCs).
+"""Our model ranking for Windows PCs: every graphics card in ../data/windows_hardware/, and PCs without one.
 
     python3 rank_windows.py          (run in ctx_tool/model_rank, after rank.py)
 
@@ -9,6 +9,8 @@ fully on the GPU, models without benchmark evidence are listed under "unranked".
   - the speed estimate uses the llama.cpp efficiency calibrated on an Apple M4, NOT tested on graphics cards.
     Published llama.cpp results for Radeon RX 7000 and 9000 cards (Llama 2 7B Q4_0, collected by whichllm) work out
     at about 0.56 to 0.79, around our 0.677, so AMD uses the same value.
+PCs without a graphics card (cpu_pcs.json) run the model on the processor: the memory is the PC's own minus a reserve for
+Windows, the efficiency is 0.5 (from tests published by others), and models estimated below 5 tok/s go to "too_slow".
 The quality scores are taken from output/rankings.json, so whichllm and its index are not needed here.
 """
 from __future__ import annotations
@@ -27,20 +29,27 @@ def build() -> dict:
     import ctx_planner
 
     base = json.loads((common.OUTPUT / "rankings.json").read_text(encoding="utf-8"))
-    sha = common.sha256(ctx / "data" / "models.json")
+    sha = common.models_sha256(ctx / "data" / "models.json")
     if base["inputs"]["ctx_tool_models_json_sha256"] != sha:
         sys.exit("data/models.json changed since output/rankings.json was made: run rank.py first")
     quality, efficiency = base["quality"], base["speed"]["efficiency"]
     models = [m for m in common.load_models(ctx) if (m["ctx"].get("runner") or "llamacpp") == "llamacpp"]
     by_name = {m["ollama_name"]: m for m in models}
     index_file = ctx / "data" / "windows_hardware" / "profiles_index.json"
-    profiles, unranked = {}, {}
-    for cfg in json.loads(index_file.read_text(encoding="utf-8")):
+    cpu_file = ctx / "data" / "windows_hardware" / "cpu_pcs.json"
+    cpu = json.loads(cpu_file.read_text(encoding="utf-8"))
+    profiles, unranked, too_slow = {}, {}, {}
+    for cfg in json.loads(index_file.read_text(encoding="utf-8")) + cpu["configs"]:
+        on_cpu = cfg["brand"] == "CPU"
+        eff = {"llamacpp": cpu["efficiency_cpu"]} if on_cpu else efficiency
         rows, skipped = [], []
         for name, max_ctx in ctx_planner.fit_list(models, cfg["gpu_usable_gb"], {}):
             q = quality[name]
             rb = read_bytes(by_name[name], q["active_params_b"], q["params_b"])
-            tps = tok_per_s(rb, "llamacpp", cfg["bandwidth_gbps"], efficiency)
+            tps = tok_per_s(rb, "llamacpp", cfg["bandwidth_gbps"], eff)
+            if on_cpu and tps is not None and tps < cpu["min_tok_per_s"]:
+                too_slow.setdefault(cfg["profile"], []).append({"model": name, "est_tok_per_s": round(tps, 1)})
+                continue
             row = {"model": name, "est_tok_per_s": None if tps is None else round(tps, 1),
                    "longest_context_on_gpu": max_ctx}
             if q["evidence"] == "none":
@@ -60,14 +69,16 @@ def build() -> dict:
                           "graphics card.",
             "inputs": {"ctx_tool_models_json_sha256": sha,
                        "windows_profiles_index_sha256": common.sha256(index_file),
+                       "cpu_pcs_sha256": common.sha256(cpu_file),
                        "quality_from": f"output/rankings.json, created {base['created']}"},
-            "speed": {"floor_tok_per_s": base["speed"]["floor_tok_per_s"], "efficiency_llamacpp": efficiency["llamacpp"]},
-            "profiles": profiles, "unranked": unranked}
+            "speed": {"floor_tok_per_s": base["speed"]["floor_tok_per_s"], "efficiency_llamacpp": efficiency["llamacpp"],
+                      "efficiency_cpu": cpu["efficiency_cpu"], "min_tok_per_s_cpu": cpu["min_tok_per_s"]},
+            "profiles": profiles, "unranked": unranked, "too_slow": too_slow}
 
 
 if __name__ == "__main__":
     out = build()
     path = common.OUTPUT / "rankings_windows.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"wrote {path.name}: {len(out['profiles'])} cards, {sum(map(len, out['profiles'].values()))} ranked rows, "
+    print(f"wrote {path.name}: {len(out['profiles'])} computers, {sum(map(len, out['profiles'].values()))} ranked rows, "
           f"{sum(map(len, out['unranked'].values()))} unranked rows")

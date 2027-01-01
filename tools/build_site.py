@@ -6,7 +6,8 @@ Writes:
   docs/data/models.json           copy of data/models.json
   docs/data/macs.json             every Mac configuration (from data/mac_hardware/), with sources
   docs/data/our_rankings.json     our own ranking per Mac, from model_rank/output/rankings.json, if present
-  docs/data/windows.json          every graphics card (NVIDIA and AMD, from data/windows_hardware/), in the same format as macs.json
+  docs/data/windows.json          every graphics card (NVIDIA and AMD, from data/windows_hardware/) and PCs without one (cpu_pcs.json),
+                                  in the same format as macs.json
   docs/data/our_rankings_windows.json   our own ranking per card
 
 llmfit's scores (data/llmfit_rankings*.json) are not shown on the website since 2026-12-18; model_rank/compare.py uses them.
@@ -45,6 +46,9 @@ def windows() -> dict:
     index = json.loads((DATA / "windows_hardware" / "profiles_index.json").read_text(encoding="utf-8"))
     by_id = {c["id"]: c for c in cards["chips"]}
     usable = cards["gpu_usable"]
+    cpu = json.loads((DATA / "windows_hardware" / "cpu_pcs.json").read_text(encoding="utf-8"))
+    cpu_chips = {c["chip_id"]: {"id": c["chip_id"], "brand": "CPU", "chip": c["chip"], "form": "cpu", "bins": c["bins"]}
+                 for c in cpu["configs"]}
     return {
         "checked": cards["checked"],
         "gpu_usable": {"fraction": usable["fraction"], "measured": None, "measured_elsewhere": usable["measured_elsewhere"]},
@@ -55,8 +59,8 @@ def windows() -> dict:
                    "memory_source": c["memory_sources"][0]["url"],
                    "notes": c.get("notes"),
                    **({"ollama_windows": c["ollama_windows"]} if "ollama_windows" in c else {})}
-                  for c in cards["chips"]],
-        "configs": [dict(e, memory_type=by_id[e["chip_id"]]["memory_type"]) for e in index],
+                  for c in cards["chips"]] + list(cpu_chips.values()),
+        "configs": [dict(e, memory_type=by_id[e["chip_id"]]["memory_type"]) for e in index] + cpu["configs"],
     }
 
 
@@ -74,7 +78,8 @@ def our_rankings(name: str):
             "benchmark_index_built_at": r["inputs"]["whichllm_index_built_at"]}
            if "whichllm_version_code" in r["inputs"] else {"not_tested": r["not_tested"]}),
         "profiles": {p: {"ranked": {x["model"]: [x["rank"], x["score"]] for x in rows},
-                         "unranked": [x["model"] for x in r["unranked"].get(p, [])]}
+                         "unranked": [x["model"] for x in r["unranked"].get(p, [])],
+                         **({"too_slow": [x["model"] for x in r["too_slow"][p]]} if p in r.get("too_slow", {}) else {})}
                      for p, rows in r["profiles"].items()},
     }
 

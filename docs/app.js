@@ -45,6 +45,8 @@ function setApp(app) {
 // ---------- language ----------
 function L(en, zh) { return state.lang === "zh-CN" ? zh : en; }
 const isWin = () => state.os === "windows";
+// A Windows PC without a graphics card of its own: the model runs on the processor, from the normal memory.
+const isCpu = () => !!(state.config && state.config.brand === "CPU");
 const thisPC = () => isWin() ? L("this PC", "这台电脑") : L("this Mac", "这台 Mac");
 function setLang(lang) {
   state.lang = lang === "zh-CN" ? "zh-CN" : "en";
@@ -90,7 +92,9 @@ function renderAll() {
 const OS_KEY = { mac: "ctx_tool_mac", windows: "ctx_tool_windows" };
 const FORMS = { desktop: ["Desktop PC", "台式电脑"], laptop: ["Laptop", "笔记本电脑"] };
 const chipOf = (cfg) => state.hw.chips.find((c) => c.id === cfg.chip_id);
-const BRANDS = { NVIDIA: "NVIDIA GeForce", AMD: "AMD Radeon" };
+const BRANDS = { NVIDIA: ["NVIDIA GeForce", "NVIDIA GeForce"], AMD: ["AMD Radeon", "AMD Radeon"],
+                 CPU: ["No graphics card of its own", "没有独立显卡"] };
+const CPU_LABEL = { DDR4: ["DDR4, or not sure", "DDR4，或不确定"], DDR5: ["DDR5", "DDR5"] };
 const shortGpu = (name) => name.replace(/^(NVIDIA GeForce|AMD Radeon) /, "");
 
 // What the first list offers. Mac: one entry per chip. Windows: one entry per card name; versions of a card with the
@@ -98,7 +102,7 @@ const shortGpu = (name) => name.replace(/^(NVIDIA GeForce|AMD Radeon) /, "");
 function chipOptions() {
   if (!isWin()) return state.hw.chips.map((c) => ({ value: c.id, label: `${c.chip} (${L(c.bins, zhBins(c.bins))})` }));
   const names = state.hw.chips.filter((c) => c.brand === $("brand").value && c.form === $("form").value).map((c) => c.chip);
-  return [...new Set(names)].map((n) => ({ value: n, label: shortGpu(n) }));
+  return [...new Set(names)].map((n) => ({ value: n, label: CPU_LABEL[n] ? L(...CPU_LABEL[n]) : shortGpu(n) }));
 }
 function configsOf(chip) {
   return state.hw.configs.filter((x) => (isWin() ? x.chip : x.chip_id) === chip).sort((a, b) => a.memory_gb - b.memory_gb);
@@ -133,32 +137,34 @@ function renderPicker(keep) {
   const cfg = state.config, win = isWin();
   $("hw-picker").classList.toggle("win", win);
   $("brand-box").classList.toggle("hidden", !win);
-  $("form-box").classList.toggle("hidden", !win);
   $("win-support").classList.toggle("hidden", !win);
   $("hw-help-question").textContent = win ? L("Not sure which graphics card your PC has?", "不确定你的电脑是什么显卡？")
                                           : L("Not sure which chip and memory your Mac has?", "不确定你的 Mac 是什么芯片、多少内存？");
-  $("chip-label").textContent = win ? L("Graphics card", "显卡") : L("Chip", "芯片");
-  $("memory-label").textContent = win ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存");
   const brand = cfg ? cfg.brand : (keep ? keep.brand : $("brand").value);
-  $("brand").innerHTML = `<option value="">${L("NVIDIA or AMD...", "NVIDIA 还是 AMD…")}</option>` +
-    Object.entries(BRANDS).map(([k, v]) => `<option value="${k}">${v}</option>`).join("");
+  const cpu = win && brand === "CPU";
+  $("form-box").classList.toggle("hidden", !win || cpu);
+  $("chip-label").textContent = cpu ? L("Memory type", "内存类型") : win ? L("Model", "型号") : L("Chip", "芯片");
+  $("memory-label").textContent = win && !cpu ? L("Graphics memory (VRAM)", "显存") : L("Memory", "内存");
+  $("brand").innerHTML = `<option value="">${L("Your graphics card...", "你的显卡…")}</option>` +
+    Object.entries(BRANDS).map(([k, v]) => `<option value="${k}">${L(...v)}</option>`).join("");
   $("brand").value = brand || "";
-  const form = cfg ? cfg.form : (keep ? keep.form : $("form").value);
+  const form = cpu ? "cpu" : cfg ? cfg.form : (keep && keep.form !== "cpu" ? keep.form : $("form").value);
   $("form").disabled = !$("brand").value;
   $("form").innerHTML = `<option value="">${L("Desktop or laptop...", "台式还是笔记本…")}</option>` +
-    Object.entries(FORMS).map(([k, [en, zh]]) => `<option value="${k}">${L(en, zh)}</option>`).join("");
+    Object.entries(FORMS).map(([k, [en, zh]]) => `<option value="${k}">${L(en, zh)}</option>`).join("") +
+    (cpu ? `<option value="cpu"></option>` : "");
   $("form").value = form || "";
   const chip = cfg ? (win ? cfg.chip : cfg.chip_id) : (keep ? keep.chip : "");
   $("chip").disabled = win && !$("form").value;
   $("chip").innerHTML = `<option value="">${!win ? L("Choose your chip...", "选择芯片…")
-      : $("form").value ? L("Choose your graphics card...", "选择显卡…") : L("Choose brand and type first", "请先选品牌和类型")}</option>` +
+      : cpu ? L("DDR4 or DDR5...", "DDR4 还是 DDR5…") : $("form").value ? L("Choose your graphics card...", "选择显卡…") : L("Choose brand and type first", "请先选品牌和类型")}</option>` +
     chipOptions().map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("");
   $("chip").value = chip || "";
   const configs = $("chip").value ? configsOf($("chip").value) : [];
   $("memory").disabled = !configs.length;
   $("memory").innerHTML = configs.length
     ? configs.map((x) => `<option value="${esc(x.profile)}">${esc(memoryLabel(x, configs))}</option>`).join("")
-    : `<option value="">${win ? L("Choose a graphics card first", "请先选择显卡") : L("Choose a chip first", "请先选择芯片")}</option>`;
+    : `<option value="">${cpu ? L("Choose the memory type first", "请先选择内存类型") : win ? L("Choose a graphics card first", "请先选择显卡") : L("Choose a chip first", "请先选择芯片")}</option>`;
   if (cfg) $("memory").value = cfg.profile;
 }
 
@@ -183,6 +189,7 @@ function renderHardware() {
   $("gpu-support").classList.add("hidden");
   if (!cfg) return;
   const chip = chipOf(cfg);
+  if (isCpu()) { renderCpuFacts(cfg); return; }
   const u = state.hw.gpu_usable;
   const pct = Math.round(u.fraction * 100);
   const fact = (k, v, s) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div>` +
@@ -236,6 +243,25 @@ function renderHardware() {
     `<strong>Mac 的内存并不是全部都能给 GPU 用。</strong>macOS 只让 GPU 使用其中一部分。我们实测了一台 Mac：${m.memory_gb} GB 的 ${esc(m.chip)}，GPU 可以用 ${measured}（${pct}%），和 Ollama 使用的上限相同。其他 Mac 我们没有测过，所以建议按内存的约 ${pct}% 估计；实际值可能略高或略低。`) + `</p></details>`;
 }
 
+function renderCpuFacts(cfg) {
+  const fact = (k, v, s) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
+  const reserve = cfg.memory_gb - cfg.gpu_usable_gb;
+  $("mac-facts").innerHTML =
+    fact(L("Memory", "内存"), `${cfg.memory_gb} GB`, L("shared by Windows, your apps and the model", "Windows、其他软件和模型共用")) +
+    fact(L("The model can use (about)", "模型可用（约）"), `${cfg.gpu_usable_gb} GB`, L(`${reserve} GB kept for Windows and open apps`, `留 ${reserve} GB 给 Windows 和打开的软件`)) +
+    fact(L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`, L(`${esc(cfg.memory_type)} with two memory sticks; sets how fast the model writes`, `${esc(cfg.memory_type)}、两条内存；决定模型生成的速度`));
+  $("usable-note").innerHTML = `<div class="notice">${L(
+      `<strong>Without a graphics card, the model runs on the processor. Small models work; long inputs are slow.</strong>
+       Pasting in a long document can mean waiting several minutes before the answer starts.`,
+      `<strong>没有独立显卡时，模型在处理器（CPU）上运行。小模型能用，但长输入会很慢。</strong>贴入很长的文档时，可能要等好几分钟才开始回答。`)}</div>
+    <details><summary>${L("How we work this out (not tested)", "我们怎么算的（未测试）")}</summary><p>${L(
+      `We have not tested such a PC. Speeds are estimated from tests published by others: a model reaches about half of the memory bandwidth.
+       Models estimated below 5 tokens per second are not listed. With only one memory stick, expect about half the speed.
+       We do not count on built-in graphics (Intel UHD, Iris Xe, AMD Radeon Graphics): Ollama skips most of them by default, and in published tests they were sometimes faster and sometimes slower than the processor.`,
+      `我们没有测试过这种电脑。速度是根据别人公开的测试估计的：模型大约能用到内存带宽的一半。估计低于每秒 5 个 token 的模型不列出。如果只有一条内存，速度大约只有一半。
+       我们没有把核显（Intel UHD、Iris Xe、AMD Radeon Graphics）算进去：Ollama 默认会跳过大多数核显，而且在公开测试里，核显有时比处理器快，有时更慢。`)}</p></details>`;
+}
+
 // ---------- 2. Models that fit ----------
 const FL_SHOW = 8;
 
@@ -249,7 +275,8 @@ function renderFitList() {
   $("fl-choose").classList.toggle("hidden", !!cfg);
   if (!cfg) { state.fit = null; return; }
   const ours = oursFor(cfg.profile);
-  state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, null);
+  const slow = new Set((ours && ours.too_slow) || []);               // on the processor: below 5 tokens per second
+  state.fit = Calc.fitList(state.models.filter((m) => !slow.has(m.ollama_name)), cfg.gpu_usable_gb, null);
   const d = state.fit;
   const ourOf = (m) => (ours && ours.ranked[m.ollama_name]) || null;          // [rank, score]
   if (isWin() && isMlxLm()) {
@@ -260,7 +287,11 @@ function renderFitList() {
   }
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
-  let status = L(
+  let status = isCpu() ? L(
+    `${n} of the ${total} models in our list fit in this PC's memory (about ${cfg.gpu_usable_gb} GB for the model), with at least ${minK} of context, and are fast enough to use.` +
+      (slow.size ? ` ${slow.size} more would fit but are too slow.` : "") + ` This is calculated, not tested.`,
+    `我们列表里的 ${total} 个模型中，有 ${n} 个装得下这台电脑的内存（约 ${cfg.gpu_usable_gb} GB 给模型用）、至少放得下 ${minK} 的上下文，而且速度够用。` +
+      (slow.size ? `另外 ${slow.size} 个装得下但太慢，没有列出。` : "") + `这些是算出来的，没有测试过。`) : L(
     `${n} of the ${total} models in our list fit on ${thisPC()}'s GPU (about ${gb(cfg.gpu_usable_gb)})` + (isWin()
       ? `, with at least ${minK} of context. Fit, speed and ranking are calculated, not tested on a Windows PC.`
       : !isOllama() ? `, with at least ${minK} of context.` + (isMlxLm() ? " This is worked out for the GGUF version; the MLX version you download may be a little larger or smaller." : "")
@@ -304,7 +335,7 @@ function renderFitList() {
   let html = `<thead><tr>` +
              (ours ? `<th class="score sorted">${L("Our score", "我们的评分")} &#9660;</th>` : "") +
              `<th>${L("Model", "模型")}</th><th class="num">${L("Download", "下载大小")}</th>` +
-             `<th class="num">${L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
+             `<th class="num">${isCpu() ? L("Longest context that fits", "最长能放的上下文") : L("Longest context on GPU", "GPU 上最长上下文")}</th>` +
              `<th>${L("Next", "下一步")}</th></tr></thead><tbody>`;
   for (const m of shown) {
     const mt = m.mlx_measured_top;
@@ -406,7 +437,7 @@ function noteText(n) {
                                                 "q8_0 和 q4_0 用更少的内存存 KV 缓存，长输入时可能降低回答质量。它们的内存数字按 llama.cpp 的存储格式计算，还没有实测验证。");
       return L("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower answer quality on long inputs. Their memory figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value instead of 2) but have not been checked by measurement yet.",
                               "q8_0 和 q4_0 用更少的内存存 KV 缓存，但只有用 OLLAMA_FLASH_ATTENTION=1 和 OLLAMA_KV_CACHE_TYPE 启动 Ollama 时才会生效，长输入时可能降低回答质量。它们的内存数字按 llama.cpp 的存储格式计算（每个值 1.0625 和 0.5625 字节，f16 是 2 字节），还没有实测验证。");
-    case "vision": if (!isOllama()) return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size.`, `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小。`);
+    case "vision": if (!isOllama() || isCpu()) return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size.`, `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小。`);
       return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size: Ollama loads it onto the GPU together with the model.`,
                             `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小：Ollama 会把它和模型一起加载到 GPU 上。`);
     case "mlx_not_predicted": return L(
@@ -494,6 +525,8 @@ function renderModelHead(p, mlx) {
 // What happens without a context length. Newer Ollama versions choose the default from the GPU memory
 // (docs.ollama.com/context-length: < 24 GiB 4K, 24-48 GiB 32K, >= 48 GiB 256K); older ones always use 4,096.
 function defaultCtxNote(gpuGiB) {
+  if (isCpu()) return { en: "If you don't set it, Ollama uses 4,096 tokens on a PC like this, which may be too short for your task.",
+                        zh: "如果不设置，Ollama 在这种电脑上默认用 4,096 个 token，可能不够你的任务用。" };
   if (isWin()) {
     const v = state.config.memory_gb, big = v >= 24;
     return { en: `If you don't set it, newer Ollama versions choose the default from the graphics memory: ` +
@@ -525,6 +558,7 @@ function renderPlan(need) {
   const model = selectedModel();
   showError("plan-error", "");
   const show = !!(model && state.config);
+  $("legend-fit").innerHTML = isCpu() ? L("Fits in memory", "内存放得下") : L("Fits in GPU memory", "GPU 内存放得下");
   $("model-head").classList.toggle("hidden", !show);
   $("model-none").classList.toggle("hidden", show);
   $("setup-card").classList.toggle("hidden", !show);
@@ -554,8 +588,8 @@ function renderPlan(need) {
          (p.projector_gb ? L(`incl. vision part ${gb(p.projector_gb)} · `, `含视觉部分 ${gb(p.projector_gb)} · `) : "") +
          L(`+ runtime ${gb(p.overhead_gb)}`, `+ 运行开销 ${gb(p.overhead_gb)}`)) +
     fact(L("Supports up to", "最多支持"), `${p.native_ctx ? num(p.native_ctx) : "?"} tokens`) +
-    fact(L("The GPU can use", "GPU 可用"), gb(p.gpu_limit_gb),
-         state.config.gpu_usable_measured ? L("measured on this Mac type", "在这种 Mac 上实测")
+    fact(isCpu() ? L("The model can use", "模型可用") : L("The GPU can use", "GPU 可用"), gb(p.gpu_limit_gb),
+         isCpu() ? L("normal memory, not tested", "普通内存，未测试") : state.config.gpu_usable_measured ? L("measured on this Mac type", "在这种 Mac 上实测")
                                           : L(`about ${pct}%, not tested`, `约 ${pct}%，未测试`));
 
   $("plan-engine").innerHTML = mlx
@@ -610,7 +644,7 @@ function renderPlan(need) {
     $("plan-notes").innerHTML = big.map((i) => `<li>${esc(notes[i])}</li>`).join("") +
       moreNotes(notes.filter((_, i) => !big.includes(i)));
     const anyRed = p.table.some((row) => !row.beyond_native && p.kv_types.some((k) => !row.cells[k].fits));
-    $("offload-warning").classList.toggle("hidden", !anyRed);
+    $("offload-warning").classList.toggle("hidden", !anyRed || isCpu());
   }
   if (mlx) $("rec").innerHTML = `<div class="rec ok">${commandBox(model.ollama_name, null, null)}</div>`;
   else renderRecommendation(p.recommendation);
@@ -665,12 +699,13 @@ function appSteps(m, r) {
         p("Open <strong>My Models</strong>, click the <strong>gear</strong> next to the model and open <strong>Load</strong>. Set <strong>Context Length</strong> to:", "打开 <strong>My Models</strong>（我的模型），点模型旁边的<strong>齿轮</strong>，再打开 <strong>Load</strong>（加载）。把 <strong>Context Length</strong>（上下文长度）设为：") + copyLine(String(n)) +
         (kv ? p(`In the same place, turn on <strong>Flash Attention</strong> and set both <strong>K Cache Quantization Type</strong> and <strong>V Cache Quantization Type</strong> to <strong>${kv}</strong>. Without this, the context length does not fit. If you can't see them, turn on <strong>Show advanced settings</strong>.`,
                 `在同一个地方打开 <strong>Flash Attention</strong>，再把 <strong>K Cache Quantization Type</strong> 和 <strong>V Cache Quantization Type</strong> 都设为 <strong>${kv}</strong>。不设的话，这个长度放不下。看不到这些选项时，先打开 <strong>Show advanced settings</strong>（显示高级设置）。`) : "") +
+        (isCpu() ? p("In the same place, set <strong>GPU Offload</strong> to <strong>0</strong>, so that the model runs on the processor.", "在同一个地方把 <strong>GPU Offload</strong> 设为 <strong>0</strong>，让模型在处理器上运行。") : "") +
         small("LM Studio remembers this for the model. If the model is already loaded, unload it and load it again.", "LM Studio 会为这个模型记住设置。如果模型已经加载，要先卸载再重新加载。")],
       [L("Start chatting", "开始聊天"), p("Open <strong>Chat</strong>, choose the model at the top and type your question.", "打开 <strong>Chat</strong>（聊天），在顶部选择这个模型，然后输入你的问题。") +
         small("LM Studio shows its own memory estimate, which may differ from ours.", "LM Studio 会显示它自己的内存估算，可能和我们的不一样。")],
     ];
   } else if (state.app === "llamacpp") {
-    const cmd = `llama-server ${repo ? `-hf ${repo}${quant === "Q4_K_M" ? "" : ":" + quant}` : `-m ${L("your-model.gguf", "你的模型.gguf")}`} -c ${n} -np 1${kv ? ` -fa on -ctk ${kv} -ctv ${kv}` : ""} --port 8080`;
+    const cmd = `llama-server ${repo ? `-hf ${repo}${quant === "Q4_K_M" ? "" : ":" + quant}` : `-m ${L("your-model.gguf", "你的模型.gguf")}`} -c ${n} -np 1${kv ? ` -fa on -ctk ${kv} -ctv ${kv}` : ""}${isCpu() ? " --device none" : ""} --port 8080`;
     steps = [terminal,
       [L("Install llama.cpp", "安装 llama.cpp"), p(win ? "Paste this and press Enter. Then open a new PowerShell window." : "Paste this and press Return. It needs Homebrew.", win ? "粘贴这条命令，按回车。装好后打开一个新的 PowerShell 窗口。" : "粘贴这条命令，按回车。需要先装好 Homebrew。") +
         copyLine(win ? "winget install llama.cpp" : "brew install llama.cpp") + (win ? "" : `<p class="small">${ext("https://brew.sh/", L("Get Homebrew", "安装 Homebrew"))}</p>`)],
@@ -881,19 +916,27 @@ const MAC_HELP = [
   [`The window shows <strong>Chip</strong> (for example "Apple M4") and <strong>Memory</strong> (for example "16 GB"). Choose the same two on this page.`,
    `窗口里会显示<strong>芯片</strong>（Chip，例如“Apple M4”）和<strong>内存</strong>（Memory，例如“16 GB”）。在本页选择一样的芯片和内存就可以了。`],
 ];
+const CPU_HELP = [
+  [`Press <strong>Ctrl + Shift + Esc</strong> to open <strong>Task Manager</strong>, then choose <strong>Performance</strong> on the left. If there is no GPU named NVIDIA GeForce RTX or AMD Radeon RX, choose <strong>No graphics card of its own</strong> on this page.`,
+   `按 <strong>Ctrl + Shift + Esc</strong> 打开<strong>任务管理器</strong>，然后在左边选择<strong>性能</strong>。如果没有名字是 NVIDIA GeForce RTX 或 AMD Radeon RX 的 GPU，就在本页选<strong>没有独立显卡</strong>。`],
+  [`Click <strong>Memory</strong>. The size is in the top-right corner, for example "16.0 GB". Choose the nearest size on this page, and never a larger one.`,
+   `点<strong>内存</strong>。右上角就是大小，例如“16.0 GB”。在本页选最接近的，不要选更大的。`],
+  [`Look at <strong>Speed</strong> below the graph. 4800 or more is <strong>DDR5</strong>; less is <strong>DDR4</strong>.`,
+   `看图表下面的<strong>速度</strong>。4800 或更高是 <strong>DDR5</strong>，更低是 <strong>DDR4</strong>。`],
+];
 const WINDOWS_HELP = [
   [`Press <strong>Ctrl + Shift + Esc</strong> to open <strong>Task Manager</strong>, then choose <strong>Performance</strong> on the left.`,
    `按 <strong>Ctrl + Shift + Esc</strong> 打开<strong>任务管理器</strong>，然后在左边选择<strong>性能</strong>。`],
-  [`Click <strong>GPU</strong>. If there are two (GPU 0 and GPU 1), choose the one that says <strong>NVIDIA GeForce RTX</strong> or <strong>AMD Radeon RX</strong>. Its name is in the top-right corner, for example "NVIDIA GeForce RTX 4060 Laptop GPU" or "AMD Radeon RX 7600M XT". Choose <strong>Laptop</strong> on this page if an NVIDIA name ends with "Laptop GPU", or if an AMD number is followed by M or S (7600M XT, 7700S). A name without RX, such as "AMD Radeon Graphics" or "Radeon 780M", is a graphics chip built into the processor and is not supported yet.`,
-   `点 <strong>GPU</strong>。如果有两个（GPU 0 和 GPU 1），选写着 <strong>NVIDIA GeForce RTX</strong> 或 <strong>AMD Radeon RX</strong> 的那个。右上角就是显卡型号，例如“NVIDIA GeForce RTX 4060 Laptop GPU”或“AMD Radeon RX 7600M XT”。NVIDIA 名字里有“Laptop GPU”的，或者 AMD 数字后面带 M 或 S 的（7600M XT、7700S），在本页选<strong>笔记本电脑</strong>。名字里没有 RX 的，比如“AMD Radeon Graphics”或“Radeon 780M”，是处理器自带的集成显卡，暂时还不支持。`],
+  [`Click <strong>GPU</strong>. If there are two (GPU 0 and GPU 1), choose the one that says <strong>NVIDIA GeForce RTX</strong> or <strong>AMD Radeon RX</strong>. Its name is in the top-right corner, for example "NVIDIA GeForce RTX 4060 Laptop GPU" or "AMD Radeon RX 7600M XT". Choose <strong>Laptop</strong> on this page if an NVIDIA name ends with "Laptop GPU", or if an AMD number is followed by M or S (7600M XT, 7700S). A name without RX, such as "AMD Radeon Graphics" or "Radeon 780M", is a graphics chip built into the processor: choose <strong>No graphics card of its own</strong>.`,
+   `点 <strong>GPU</strong>。如果有两个（GPU 0 和 GPU 1），选写着 <strong>NVIDIA GeForce RTX</strong> 或 <strong>AMD Radeon RX</strong> 的那个。右上角就是显卡型号，例如“NVIDIA GeForce RTX 4060 Laptop GPU”或“AMD Radeon RX 7600M XT”。NVIDIA 名字里有“Laptop GPU”的，或者 AMD 数字后面带 M 或 S 的（7600M XT、7700S），在本页选<strong>笔记本电脑</strong>。名字里没有 RX 的，比如“AMD Radeon Graphics”或“Radeon 780M”，是处理器自带的集成显卡，请选<strong>没有独立显卡</strong>。`],
   [`Below the graphs, <strong>Dedicated GPU memory</strong> shows two numbers, for example "1.2/8.0 GB". The second one is the graphics memory. Don't use "Shared GPU memory".`,
    `图表下面的<strong>专用 GPU 内存</strong>有两个数字，例如“1.2/8.0 GB”，后面那个就是显存。不要看“共享 GPU 内存”。`],
 ];
 function renderHelp() {
-  const win = isWin();
-  $("mac-help-title").textContent = win ? L("How to find your graphics card", "怎么查你的显卡")
+  const win = isWin(), cpu = win && $("brand").value === "CPU";
+  $("mac-help-title").textContent = cpu ? L("How to find your PC's memory", "怎么查你的电脑的内存") : win ? L("How to find your graphics card", "怎么查你的显卡")
                                         : L("How to find your Mac's chip and memory", "怎么查你的 Mac 的芯片和内存");
-  $("mac-help-steps").innerHTML = (win ? WINDOWS_HELP : MAC_HELP).map(([en, zh], i) =>
+  $("mac-help-steps").innerHTML = (cpu ? CPU_HELP : win ? WINDOWS_HELP : MAC_HELP).map(([en, zh], i) =>
     `<li>${L(en, zh)}${win ? "" : `<img src="img/mac-info-${i + 1}.png" alt="" loading="lazy" onerror="this.remove()">`}</li>`).join("");
 }
 $("mac-help-open").addEventListener("click", (e) => { e.preventDefault(); renderHelp(); $("mac-help").showModal(); });

@@ -48,6 +48,15 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
+def models_sha256(path: Path) -> str:
+    """Hash of models.json without gguf_pick: where a file is downloaded from does not change any score."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for m in data["models"]:
+        m.pop("gguf_pick", None)
+        m.pop("mlx_pick", None)
+    return hashlib.sha256(json.dumps(data, indent=1, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
+
+
 def params_b(text: str | None) -> float | None:
     """'11.96B' -> 11.96, '494M' -> 0.494, '40B' -> 40.0."""
     m = re.match(r"\s*([\d.]+)\s*([BM])", text or "")

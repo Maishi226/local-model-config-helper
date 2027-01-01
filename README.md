@@ -55,7 +55,7 @@ statement and a contact address.
 **Page 3 · Find a model**
 
 2. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
-   Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM). Not sure? A pop-up shows how to find
+   Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM); or "No graphics card of its own", then DDR4 or DDR5 and the memory size. Not sure? A pop-up shows how to find
    them (About This Mac, or Task Manager on Windows). The page
    shows the memory, how much of it the GPU can use (about 74%, see "Main limitations") and the memory bandwidth,
    each with its source.
@@ -103,7 +103,10 @@ worked out from the bandwidth; we have not tested a Windows PC.
   for every other Mac it is an untested suggestion, and the page says so.
 - **Windows is not tested at all.** The same 74% is used for the memory of every graphics card, and fit, speed and
   rankings are calculated. The PowerShell command has not been tried on a Windows PC. Only NVIDIA GeForce RTX 30, 40
-  and 50 and AMD Radeon RX 6000, 7000 and 9000 cards are supported for now: no Intel, and no PC without such a card.
+  and 50 and AMD Radeon RX 6000, 7000 and 9000 cards are supported for now: no Intel Arc cards.
+- **PCs without a graphics card run the model on the processor, and this is estimated too.** Memory is the PC's own minus 6 GB (5 GB on an 8 GB
+  PC); speed is half of the memory bandwidth, from tests published by others ([`cpu_pcs.json`](data/windows_hardware/cpu_pcs.json)). Models
+  estimated below 5 tokens per second are not listed. Built-in graphics are not counted on.
 - **Many AMD cards are not on Ollama's list for Windows** (read 2026-12-17: only the desktop RX 7600, 7600 XT,
   7700 XT, 7800 XT, 7900 GRE, 7900 XT and 7900 XTX are).
   The others should work through Vulkan; the page says which cards these are.

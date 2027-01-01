@@ -65,7 +65,8 @@ are computed in advance and need one fixed figure.
 - **RTX 4070 GDDR6:** the 480 GB/s is our own calculation (20 Gb/s × 192 bit / 8).
 - **RTX 3060 8 GB and RTX 3050 6 GB Laptop:** sources disagree; see `notes` in `gpu_cards.json`.
 - **RTX 30 laptops** can have slower memory in thin models; the higher figure is stored, with a note.
-- Not covered: Intel, AMD graphics built into the processor, RX 5000 and older, RX 6300M (2 GB), workstation cards, RTX 20 / GTX, cards sold only in China, PCs without a graphics card.
+- Not covered: Intel, AMD graphics built into the processor, RX 5000 and older, RX 6300M (2 GB), workstation cards, RTX 20 / GTX, cards sold only in China.
+- PCs without a graphics card are in `cpu_pcs.json` (12 entries: DDR4 or DDR5, 8 to 64 GB), with the rules and the published tests they are based on. Not tested by us.
 - **Read through a tool.** Pages were read with web search and fetch tools; nobody has compared every figure by hand yet.
 - The list of cards was cross-checked with [FitLLM](https://github.com/click6067-ship-it/fitllm-engine) (MIT); no
   data was copied from it.

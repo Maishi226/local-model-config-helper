@@ -62,6 +62,7 @@ def main():
     real = ROOT / "data" / "llmfit_rankings.json"
     rankings = json.loads(real.read_text())["profiles"] if real.exists() else fake_rankings(models, configs)
     cards = json.loads((ROOT / "data" / "windows_hardware" / "profiles_index.json").read_text(encoding="utf-8"))
+    cards += json.loads((ROOT / "data" / "windows_hardware" / "cpu_pcs.json").read_text(encoding="utf-8"))["configs"]
     configs += [dict(c, windows=True) for c in cards]
     win = ROOT / "data" / "llmfit_rankings_windows.json"
     rankings = {**rankings, **(json.loads(win.read_text())["profiles"] if win.exists() else {})}
@@ -116,7 +117,7 @@ def main():
                                                                      or not close(r["total_gb"], want_rec[3]))):
                         problems.append(f"{where}: recommendation {want_rec} vs {r}")
     source = "real llmfit rankings" if real.exists() else "made-up scores (no data/llmfit_rankings.json yet)"
-    print(f"checked {len(configs) - len(cards)} Mac configurations and {len(cards)} graphics cards, {plans_checked} memory plans; ordering tested with {source}")
+    print(f"checked {len(configs) - len(cards)} Mac configurations and {len(cards)} Windows configurations, {plans_checked} memory plans; ordering tested with {source}")
     if problems:
         print(f"{len(problems)} DIFFERENCES:")
         print("\n".join(problems[:30]))

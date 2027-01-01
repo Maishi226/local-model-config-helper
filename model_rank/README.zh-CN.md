@@ -120,7 +120,7 @@ python3 -m unittest discover tests
 | `data/speed_measurements_m4_16gb.csv` | 校准用的速度实测数据 |
 | `data/moe_active_params.json` | whichllm 索引里缺少的 MoE 模型的激活参数 |
 | `data/old_models.json` | whichllm 没有打折的老模型，以及我们给它们的折扣 |
-| `rank_windows.py`、`output/rankings_windows.json` | Windows 显卡的同一套排名（网站在选择 Windows 时显示） |
+| `rank_windows.py`、`output/rankings_windows.json` | Windows 显卡的同一套排名，也包括没有独立显卡的电脑（用处理器运行，低于 5 tok/s 的不列）（网站在选择 Windows 时显示） |
 | `data/base_models.json` | 方案 B：没有榜单证据的模型对应的基础模型（附来源） |
 | `data/ollama_quant.json`、`tools/fetch_quant.py` | 每个条目的真实量化格式，读自 Ollama 仓库 |
 | `tools/fetch_whichllm_index.py` | 下载 whichllm 的榜单索引（不放进 git） |

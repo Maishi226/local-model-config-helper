@@ -70,7 +70,7 @@ def build(ctx_arg: str | None = None) -> dict:
         "about": "Our own model ranking (model_rank). score = quality x speed factor; see README.md.",
         "created": datetime.date.today().isoformat(),
         "inputs": {
-            "ctx_tool_models_json_sha256": common.sha256(ctx / "data" / "models.json"),
+            "ctx_tool_models_json_sha256": common.models_sha256(ctx / "data" / "models.json"),
             "ctx_tool_macs_json_sha256": common.sha256(ctx / "docs" / "data" / "macs.json"),
             "whichllm_version_code": common.WHICHLLM_VERSION,
             "whichllm_installed": qm.whichllm_installed,

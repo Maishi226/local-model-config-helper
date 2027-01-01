@@ -177,7 +177,7 @@ sqrt(tok/s / 8), which was too mild: on an Apple M4 24 GB, qwen3.8:27b-q4_K_M at
 | `data/speed_measurements_m4_16gb.csv` | the speed measurements used for calibration |
 | `data/moe_active_params.json` | active parameters for MoE models missing from whichllm's index |
 | `data/old_models.json` | old models whichllm does not discount, with the discount we give them |
-| `rank_windows.py`, `output/rankings_windows.json` | the same ranking for Windows graphics cards (the website shows it for Windows PCs) |
+| `rank_windows.py`, `output/rankings_windows.json` | the same ranking for Windows graphics cards, and for PCs without one (on the processor, models below 5 tok/s left out) (the website shows it for Windows PCs) |
 | `data/base_models.json` | option B: base models (with sources) for models without benchmark evidence |
 | `data/ollama_quant.json`, `tools/fetch_quant.py` | real quantization type of each entry, read from the Ollama registry |
 | `tools/fetch_whichllm_index.py` | downloads whichllm's benchmark index (not in git) |

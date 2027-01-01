@@ -1,0 +1,206 @@
+{
+ "about": "Windows PCs without a graphics card of their own: the model runs on the processor (CPU), from the computer's normal memory. Read by model_rank/rank_windows.py, tools/build_site.py and tools/check_calc.py.",
+ "checked": "2027-01-01",
+ "not_tested": "We have not tested any of this on a PC. It is worked out from tests published by others.",
+ "why_cpu": "Ollama skips most integrated graphics by default (it needs OLLAMA_IGPU_ENABLE=1). Published tests of Intel Iris Xe differ: slower than, about equal to, or faster than the processor.",
+ "rules": [
+  "gpu_usable_gb (the memory we count on) = memory minus 6 GB for Windows and open apps, or minus 5 GB on an 8 GB PC. Our own choice: published readings of Windows 11 after a restart are 2.9 to 4.5 GB without apps, and 6 to 8 GB on some 16 GB PCs.",
+  "bandwidth_gbps = data rate x 8 bytes x 2 channels: DDR4-3200 = 51.2, DDR5-4800 = 76.8. One memory stick gives half.",
+  "efficiency: the share of that bandwidth a model reaches on the processor. 0.5 is on the cautious side of most of the tests below.",
+  "Models estimated below min_tok_per_s are not listed."
+ ],
+ "efficiency_cpu": 0.5,
+ "min_tok_per_s": 5.0,
+ "published_by_others": [
+  {
+   "pc": "Intel i5-11300H, dual-channel DDR4",
+   "result": "llama3.2:3b 17.0 tok/s, llama3.1:8b 6.3 tok/s (Ollama, CPU)",
+   "url": "https://github.com/mdphd97/llm-hardware-benchmark"
+  },
+  {
+   "pc": "Intel i7-1185G7",
+   "result": "Llama 3.1 8B 4.5 tok/s (Ollama, CPU)",
+   "url": "https://github.com/SteveLeve/intel-gpu-llm-inference"
+  },
+  {
+   "pc": "Intel i9-9980HK, 64 GB DDR4",
+   "result": "Qwen3 30B-A3B Q4_K_M 18.0 tok/s (llama.cpp, CPU)",
+   "url": "https://kextcache.com/local-llm-no-graphics-card-64gb-ram/"
+  },
+  {
+   "pc": "Ryzen 9 9950X, DDR5-6400",
+   "result": "Qwen3-30B-A3B 30+ tok/s (CPU)",
+   "url": "https://localaimaster.com/blog/run-llm-cpu-only"
+  }
+ ],
+ "configs": [
+  {
+   "profile": "cpu-ddr4-8gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 8,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 3,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr4-16gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 16,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 10,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr4-24gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 24,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 18,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr4-32gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 32,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 26,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr4-48gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 48,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 42,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr4-64gb",
+   "chip_id": "cpu-ddr4",
+   "brand": "CPU",
+   "chip": "DDR4",
+   "form": "cpu",
+   "bins": "DDR4-3200, two channels",
+   "memory_gb": 64,
+   "memory_type": "DDR4",
+   "gpu_usable_gb": 58,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 51.2,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-8gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 8,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 3,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-16gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 16,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 10,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-24gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 24,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 18,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-32gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 32,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 26,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-48gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 48,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 42,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  },
+  {
+   "profile": "cpu-ddr5-64gb",
+   "chip_id": "cpu-ddr5",
+   "brand": "CPU",
+   "chip": "DDR5",
+   "form": "cpu",
+   "bins": "DDR5-4800, two channels (the slowest common DDR5)",
+   "memory_gb": 64,
+   "memory_type": "DDR5",
+   "gpu_usable_gb": 58,
+   "gpu_usable_measured": false,
+   "bandwidth_gbps": 76.8,
+   "bandwidth_official": false
+  }
+ ]
+}
