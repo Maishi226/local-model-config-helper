@@ -1,0 +1,79 @@
+{
+ "date": "2027-01-01 16:46",
+ "model": "llama-3.2-3b-instruct",
+ "package": "1.5.0",
+ "runs": [
+  {
+   "kv_cache": "f16",
+   "context_length": 16384,
+   "memory_before_gib": 0.43,
+   "formula_kv_gib": 1.75,
+   "load_config": {
+    "gpu": "{'ratio': 1.0, 'splitStrategy': 'evenly', 'disabledGpus': []}",
+    "contextLength": "16384",
+    "llamaKCacheQuantizationType": "f16",
+    "llamaVCacheQuantizationType": "f16"
+   },
+   "memory_loaded_gib": 2.38,
+   "memory_after_gib": 2.43,
+   "result": "3 of 3 codes",
+   "answer": "The FIRST secret code is 7391, the SECOND secret code is 4826, and the THIRD secret code is 1057.",
+   "usage": {
+    "prompt_tokens": 3206,
+    "completion_tokens": 29,
+    "total_tokens": 3235,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  },
+  {
+   "kv_cache": "q8_0",
+   "context_length": 16384,
+   "memory_before_gib": 0.51,
+   "formula_kv_gib": 0.93,
+   "load_config": {
+    "gpu": "{'ratio': 1.0, 'splitStrategy': 'evenly', 'disabledGpus': []}",
+    "contextLength": "16384",
+    "llamaKCacheQuantizationType": "q8_0",
+    "llamaVCacheQuantizationType": "q8_0"
+   },
+   "memory_loaded_gib": 1.53,
+   "memory_after_gib": 1.59,
+   "result": "3 of 3 codes",
+   "answer": "The FIRST secret code is 7391, the SECOND secret code is 4826, and the THIRD secret code is 1057.",
+   "usage": {
+    "prompt_tokens": 3206,
+    "completion_tokens": 29,
+    "total_tokens": 3235,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  },
+  {
+   "kv_cache": "q4_0",
+   "context_length": 16384,
+   "memory_before_gib": 0.5,
+   "formula_kv_gib": 0.492,
+   "load_config": {
+    "gpu": "{'ratio': 1.0, 'splitStrategy': 'evenly', 'disabledGpus': []}",
+    "contextLength": "16384",
+    "llamaKCacheQuantizationType": "q4_0",
+    "llamaVCacheQuantizationType": "q4_0"
+   },
+   "memory_loaded_gib": 1.1,
+   "memory_after_gib": 1.15,
+   "result": "3 of 3 codes",
+   "answer": "The FIRST secret code is 7391, the SECOND secret code is 4826, and the THIRD secret code is 1057.",
+   "usage": {
+    "prompt_tokens": 3206,
+    "completion_tokens": 29,
+    "total_tokens": 3235,
+    "completion_tokens_details": {
+     "reasoning_tokens": 0
+    }
+   }
+  }
+ ]
+}
