@@ -2,13 +2,23 @@
 
 # 本地模型配置助手（Local Model Config Helper）
 
-课程项目 *A Scientific Approach to interactive AI Agent* 的一部分。
-
 **找到适合你电脑（Mac 或 Windows）的本地模型，再为它设置合适的上下文长度。**
+
+### [打开网站](https://maishi226.github.io/local-model-config-helper/)
+
+免费，不用安装，有中文和英文。
+
+[![16 GB 的 M4 Mac 装得下的模型，按我们的评分排序](docs/img/screenshot-zh.png)](https://maishi226.github.io/local-model-config-helper/)
+
+- **你的电脑：** Apple 芯片的 Mac，以及有或没有独立显卡的 Windows 电脑。
+- **你的软件：** LM Studio、Ollama、llama.cpp 或 mlx-lm，选哪个就给哪个的步骤。
+- **你的任务：** 推荐刚好够用、又不浪费的上下文长度。
+
+课程项目 *A Scientific Approach to interactive AI Agent* 的一部分。
 
 本地模型的上下文长度常常设得不对：要么太小（在 16 GB 的 Mac 上，Ollama 对 llama.cpp 模型默认只有 4,096 个 token，我们测试时更长的输入直接报错），要么太大（浪费内存、回答变慢，还会有一部分模型被挤到 CPU 上运行）。本工具告诉你哪些模型能装进你的电脑，以及每种上下文长度实际要花多少内存，让你选一个刚好够任务用、又不浪费的设置。
 
-**它是一个网页：不用安装，也不会读取你电脑上的任何信息。** 你选择自己的电脑（Mac：芯片和内存；Windows：显卡和显存），其余数据都来自我们的数据文件。
+**它是一个网页：不用安装，也不会读取你电脑上的任何信息。** 你选择自己的电脑（Mac：芯片和内存；Windows：显卡和显存，没有独立显卡的话选内存），其余数据都来自我们的数据文件。
 
 ## 我们自己测出来的
 
@@ -77,14 +87,18 @@ Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）�
 | `data/llmfit_rankings.json` | 每种 Mac 配置的 llmfit 评分，只用来和我们的排名对比，网站上不显示（由 `tools/rank_all_macs.py --merge` 从 `llmfit_rankings_llamacpp.json` 和 `llmfit_rankings_mlx.json` 合并而成） |
 | `tools/rank_all_macs.py` | 为每种 Mac 配置运行一次 llmfit |
 | `data/windows_hardware/` | NVIDIA RTX 30、40、50 系和 AMD RX 6000、7000、9000 系显卡的数据（103 种型号 + 显存组合，附来源），以及对应的 llmfit 说明书 |
+| `data/windows_hardware/cpu_pcs.json` | 没有独立显卡的 Windows 电脑：内存、带宽，以及估算的规则和依据的公开测试 |
 | `data/llmfit_rankings_windows.json`、`tools/rank_all_windows.py` | 每种显卡的 llmfit 评分（同样只用于对比），以及生成它的脚本 |
 | `tools/build_site.py` | 把 `data/` 复制到 `docs/data/` |
 | `tools/check_calc.py` | 检查 `docs/calc.js` 和 Python 公式的结果是否完全一致 |
+| `tools/check_gguf_sources.py` | 检查给 LM Studio 和 llama.cpp 用的 GGUF 下载是否存在、大小对不对（要能访问 huggingface.co） |
+| `tools/find_mlx_models.py` | 在 Hugging Face 上查找我们的模型的 4-bit MLX 版本，给 mlx-lm 用 |
 | `ctx_planner.py` | 内存和 KV 缓存公式，以及网页计算逻辑的 Python 版本（`docs/calc.js` 的参考实现） |
 | `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
 | `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 和显卡配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | [`experiments/`](experiments/README.zh-CN.md) | 实验的原始数据和脚本 |
 | [`model_rank/`](model_rank/README.zh-CN.md) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是第 3 页的“我们的评分”一列 |
+| `model_rank/rank_mlxlm.py` | mlx-lm 的同一套排名，用每个 MLX 文件的大小 |
 | `METHODOLOGY.md`、`METHODOLOGY.zh-CN.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设 |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 和 whichllm 相关内容的版权声明 |
 

@@ -2,9 +2,19 @@ English | [中文](README.zh-CN.md)
 
 # Local Model Config Helper
 
-Part of the course project *A Scientific Approach to interactive AI Agent*.
-
 **Find a local model that fits your Mac or Windows PC, then set the right context length for it.**
+
+### [Open the website](https://maishi226.github.io/local-model-config-helper/)
+
+Free, nothing to install. English and Chinese.
+
+[![Models that fit an Apple M4 Mac with 16 GB, ordered by our score](docs/img/screenshot-en.png)](https://maishi226.github.io/local-model-config-helper/)
+
+- **Your computer:** Macs with an Apple chip, and Windows PCs with or without a graphics card.
+- **Your software:** LM Studio, Ollama, llama.cpp or mlx-lm, with the steps for the one you choose.
+- **Your task:** the context length that is big enough for it, and no bigger.
+
+Part of the course project *A Scientific Approach to interactive AI Agent*.
 
 Local models are often run with a context length that is either too small (Ollama's default for
 llama.cpp models on a 16 GB Mac is 4,096 tokens, and in our test it refused longer inputs with an error) or far too
@@ -13,7 +23,7 @@ which models fit your computer and what each context length really costs, so you
 enough for your task and no bigger.
 
 **It is a website: nothing to install, and nothing is read from your computer.** You choose your computer
-(a Mac: chip and memory; a Windows PC: graphics card and its memory); everything else comes from our data files.
+(a Mac: chip and memory; a Windows PC: graphics card and its memory, or the normal memory if it has no graphics card); everything else comes from our data files.
 
 ## What we measured ourselves
 
@@ -116,7 +126,7 @@ worked out from the bandwidth; we have not tested a Windows PC.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
   each.
 - **Our score is only a guide, and it does not decide fit.** It is computed in advance for every Mac and graphics card
-  ([`model_rank/`](model_rank/), uses public benchmark results merged by whichllm; models without a
+  ([`model_rank/`](model_rank/), uses public benchmark results merged by whichllm); models without a
   benchmark result are not scored, and it is not yet checked against our own tests.
 - **Memory, not answer quality**: a model can fit 128K tokens and still answer poorly at that length.
 
@@ -135,14 +145,18 @@ measurement: [`experiments/`](experiments/).
 | `data/llmfit_rankings.json` | llmfit's scores for every Mac configuration, only for comparing with our ranking; not shown on the website (made by `tools/rank_all_macs.py --merge` from `llmfit_rankings_llamacpp.json` and `llmfit_rankings_mlx.json`) |
 | `tools/rank_all_macs.py` | Runs llmfit once per Mac configuration |
 | `data/windows_hardware/` | NVIDIA RTX 30, 40, 50 and AMD RX 6000, 7000, 9000 cards (103 card and memory combinations), with sources, and their llmfit profiles |
+| `data/windows_hardware/cpu_pcs.json` | Windows PCs without a graphics card: memory, bandwidth, and the rules and published tests the estimates are based on |
 | `data/llmfit_rankings_windows.json`, `tools/rank_all_windows.py` | The same for every graphics card, and the script that makes them |
 | `tools/build_site.py` | Copies `data/` into `docs/data/` |
 | `tools/check_calc.py` | Checks that `docs/calc.js` matches the Python formulas exactly |
+| `tools/check_gguf_sources.py` | Checks that the GGUF downloads for LM Studio and llama.cpp exist and have the expected size (needs huggingface.co) |
+| `tools/find_mlx_models.py` | Finds the 4-bit MLX versions of our models on Hugging Face, for mlx-lm |
 | `ctx_planner.py` | Memory and KV cache formulas, and the website's logic in Python (reference for `docs/calc.js`) |
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
 | `.github/workflows/check.yml` | Runs on every push: checks the Mac and graphics card profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
 | [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 3 |
+| `model_rank/rank_mlxlm.py` | The same ranking for mlx-lm, with the size of each MLX file |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notices for material from llmfit and whichllm |
