@@ -402,14 +402,33 @@
     .gnav .langs { margin-left:auto; } header { padding:36px 0 28px; } header h1 { font-size:32px; } header p { font-size:17px; }
     .card { padding:48px 16px; } .card h2 { font-size:28px; } .sub { font-size:17px; } .os-choice button { padding:18px; font-size:20px; }
     .model-head .name { font-size:28px; } }
+  .gnav-in { gap:14px; } .gnav .tabs { gap:2px; } .gnav .tab { padding:6px 10px; } .gnav .langs { flex:none; } .gnav .langs button { white-space:nowrap; }
+  @media (max-width:1000px) { .gnav .tab .n { display:none; } }
+  @media (min-width:735px) and (max-width:860px) { .gnav-in { gap:8px; padding:0 14px; } .gnav .tab { padding:6px; font-size:12px; } .gnav .brand { font-size:13px; } }
+  /* page 2: software cards */
+  .sw-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .sw { background:#fff; border:2px solid transparent; border-radius:18px; padding:26px; display:flex; flex-direction:column; }
+  .sw.chosen { border-color:var(--accent); }
+  .sw-kind { font-size:13px; color:var(--muted); }
+  .sw h3 { margin:2px 0 6px; font-size:28px; font-weight:600; letter-spacing:-.01em; line-height:1.2; }
+  .sw-tag { display:inline-block; vertical-align:middle; margin-left:6px; padding:3px 10px; border-radius:980px; background:var(--accent-soft); color:var(--link); font-size:13px; font-weight:600; letter-spacing:0; }
+  .sw-who { margin:0 0 14px; }
+  .sw dl { margin:0 0 20px; display:grid; grid-template-columns:max-content 1fr; gap:8px 16px; font-size:15px; }
+  .sw dt { color:var(--muted); } .sw dd { margin:0; }
+  .sw-foot { margin-top:auto; display:flex; align-items:center; gap:18px; flex-wrap:wrap; font-size:15px; }
+  .app-line { margin:14px 0 0; font-size:15px; color:var(--muted); } .app-line strong { color:var(--ink); }
+  #fl-app { margin:0 0 18px; }
+  .repo-in { width:100%; max-width:520px; box-sizing:border-box; border-radius:12px; border:1px solid var(--line); background:#fff; padding:12px 14px; font:inherit; }
+  @media (max-width:734px) { .sw-grid { grid-template-columns:1fr; } .sw { padding:22px 18px; } }
 </style>
 </head>
 <body>
 <div class="gnav"><div class="gnav-in"><a class="brand" href="#why"><span class="en">Local Model Config Helper</span><span class="zh">本地模型配置助手</span></a>
 <nav class="tabs" aria-label="Pages">
     <a class="tab" id="tab-why" href="#why"><span class="n"><span class="en">Page 1</span><span class="zh">第 1 页</span></span><span class="en">Why a local model?</span><span class="zh">为什么用本地模型</span></a>
-    <a class="tab" id="tab-find" href="#find"><span class="n"><span class="en">Page 2</span><span class="zh">第 2 页</span></span><span class="en">Find a model</span><span class="zh">找模型</span></a>
-    <a class="tab" id="tab-tune" href="#tune"><span class="n"><span class="en">Page 3</span><span class="zh">第 3 页</span></span><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
+    <a class="tab" id="tab-software" href="#software"><span class="n"><span class="en">Page 2</span><span class="zh">第 2 页</span></span><span class="en">Choose software</span><span class="zh">选软件</span></a>
+    <a class="tab" id="tab-find" href="#find"><span class="n"><span class="en">Page 3</span><span class="zh">第 3 页</span></span><span class="en">Find a model</span><span class="zh">找模型</span></a>
+    <a class="tab" id="tab-tune" href="#tune"><span class="n"><span class="en">Page 4</span><span class="zh">第 4 页</span></span><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
   </nav>
 <div class="langs" role="group" aria-label="Language / 语言">
     <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh-CN">中文</button>
@@ -433,15 +452,17 @@
   <div class="callout">
     <strong class="en">How it works</strong><strong class="zh">怎么用</strong>
     <ol class="en">
-      <li><strong>Page 2:</strong> choose your computer, then select a model that fits.</li>
-      <li><strong>Page 3:</strong> pick your task and copy one command to set it up.</li>
+      <li><strong>Page 2:</strong> choose the software that will run the model.</li>
+      <li><strong>Page 3:</strong> choose your computer, then select a model that fits.</li>
+      <li><strong>Page 4:</strong> pick your task and follow the steps to set it up.</li>
     </ol>
     <ol class="zh">
-      <li><strong>第 2 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
-      <li><strong>第 3 页：</strong>选择你的任务，复制一条命令完成设置。</li>
+      <li><strong>第 2 页：</strong>选择用来运行模型的软件。</li>
+      <li><strong>第 3 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
+      <li><strong>第 4 页：</strong>选择你的任务，按步骤完成设置。</li>
     </ol>
   </div>
-  <p style="margin:18px 0 0"><a class="start" href="#find"><span class="en">Find a model for my computer &rarr;</span><span class="zh">开始找适合我电脑的模型 &rarr;</span></a></p>
+  <p style="margin:18px 0 0"><a class="start" href="#software"><span class="en">Get started &rarr;</span><span class="zh">开始 &rarr;</span></a></p>
   <section class="card" id="privacy-card">
     <h2><span class="en">Privacy statement</span><span class="zh">隐私声明</span></h2>
     <!-- The supervisor's text goes here, in place of this line. -->
@@ -454,10 +475,68 @@
   </section>
   </div><!-- /page-why -->
 
+  <!-- Page 2: the software that runs the model -->
+  <div id="page-software" class="hidden">
+  <section class="card" id="software-card">
+    <h2><span class="step">1</span><span class="en">Choose the software</span><span class="zh">选择运行模型的软件</span></h2>
+    <p class="sub"><span class="en">A model is only a file. You need software to run it. All four are free. Page 4 then shows you how to set the context length in the one you choose.</span><span class="zh">模型只是一个文件，要用软件才能运行。这四个都可以免费用。选好以后，第 4 页会教你在这个软件里设置上下文长度。</span></p>
+    <div class="sw-grid" id="sw-grid">
+      <article class="sw" data-sw="lmstudio">
+        <div class="sw-kind"><span class="en">Has a window interface</span><span class="zh">有窗口界面</span></div>
+        <h3>LM Studio <span class="sw-tag"><span class="en">Recommended for beginners</span><span class="zh">新手推荐</span></span></h3>
+        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">People who do not want to use a command line.</span><span class="zh">不想碰命令行的人。</span></p>
+        <dl>
+          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en">Search for models, download them and chat, all in one window.</span><span class="zh">搜索模型、下载、聊天都在一个窗口里完成。</span></dd>
+          <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Easy for beginners. The context length is a setting in the window.</span><span class="zh">对新手友好，上下文长度直接在窗口里设置。</span></dd>
+          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">Not open source.</span><span class="zh">软件不开源。</span></dd>
+        </dl>
+        <div class="sw-foot"><button type="button" data-app="lmstudio" aria-pressed="false"><span class="en">Use LM Studio &rarr;</span><span class="zh">用 LM Studio &rarr;</span></button>
+          <a href="https://lmstudio.ai/" target="_blank" rel="noopener"><span class="en">Official website</span><span class="zh">官网</span> &#8599;</a></div>
+      </article>
+      <article class="sw" data-sw="ollama">
+        <div class="sw-kind"><span class="en">Runs in the background</span><span class="zh">在后台运行</span></div>
+        <h3>Ollama</h3>
+        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">People happy to copy a few commands, and people who write programs.</span><span class="zh">愿意复制几条命令的人，以及写程序的人。</span></p>
+        <dl>
+          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en"><code>ollama run</code> and a model name. A model you do not have yet is downloaded automatically.</span><span class="zh"><code>ollama run</code> 加模型名，没有的模型会自动下载。</span></dd>
+          <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Simple commands, and many tools can connect to it directly.</span><span class="zh">命令简单，很多工具都能直接连接它。</span></dd>
+          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">With less than 24 GB of graphics memory, the default context length is only 4K, which is easy to miss. Page 4 helps you set it.</span><span class="zh">显存不到 24 GB 时，默认上下文只有 4K，很容易忽略。第 4 页会教你设置。</span></dd>
+        </dl>
+        <div class="sw-foot"><button type="button" data-app="ollama" aria-pressed="false"><span class="en">Use Ollama &rarr;</span><span class="zh">用 Ollama &rarr;</span></button>
+          <a href="https://ollama.com/" target="_blank" rel="noopener"><span class="en">Official website</span><span class="zh">官网</span> &#8599;</a></div>
+      </article>
+      <article class="sw" data-sw="llamacpp">
+        <div class="sw-kind"><span class="en">Uses the engine directly</span><span class="zh">直接使用引擎</span></div>
+        <h3>llama.cpp</h3>
+        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">People who want full control of the settings.</span><span class="zh">想完全控制设置的人。</span></p>
+        <dl>
+          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en">Start it with one command, then chat in your web browser.</span><span class="zh">用一条命令启动，再在浏览器里聊天。</span></dd>
+          <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Open source, runs on a wide range of hardware, and almost every setting can be adjusted.</span><span class="zh">开源，支持的硬件很广，几乎所有设置都能调。</span></dd>
+          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">Many options to learn, and you choose the model files yourself.</span><span class="zh">参数多，要自己选模型文件。</span></dd>
+        </dl>
+        <div class="sw-foot"><button type="button" data-app="llamacpp" aria-pressed="false"><span class="en">Use llama.cpp &rarr;</span><span class="zh">用 llama.cpp &rarr;</span></button>
+          <a href="https://github.com/ggml-org/llama.cpp" target="_blank" rel="noopener"><span class="en">Official website</span><span class="zh">官网</span> &#8599;</a></div>
+      </article>
+      <article class="sw" data-sw="mlxlm">
+        <div class="sw-kind"><span class="en">Uses the engine directly · Mac only</span><span class="zh">直接使用引擎 · 仅限 Mac</span></div>
+        <h3>mlx-lm</h3>
+        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">Mac users who know some Python.</span><span class="zh">会用 Python 的 Mac 用户。</span></p>
+        <dl>
+          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en">Install it with pip, then chat in Terminal.</span><span class="zh">用 pip 安装，再在“终端”里聊天。</span></dd>
+          <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Uses Apple's MLX directly. In <a href="https://computingforgeeks.com/ollama-lm-studio-mlx-mac/" target="_blank" rel="noopener">one published test</a> it used about 3 GB less memory than Ollama for the same input (the model files were different).</span><span class="zh">直接使用苹果的 MLX。在<a href="https://computingforgeeks.com/ollama-lm-studio-mlx-mac/" target="_blank" rel="noopener">一次公开测试</a>里，同样的输入比 Ollama 少用约 3 GB 内存（模型文件不同）。</span></dd>
+          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">No window interface, and only for Macs with an Apple chip.</span><span class="zh">没有窗口界面，只适合 Apple 芯片的 Mac。</span></dd>
+        </dl>
+        <div class="sw-foot"><button type="button" data-app="mlxlm" aria-pressed="false"><span class="en">Use mlx-lm &rarr;</span><span class="zh">用 mlx-lm &rarr;</span></button>
+          <a href="https://github.com/ml-explore/mlx-lm" target="_blank" rel="noopener"><span class="en">Official website</span><span class="zh">官网</span> &#8599;</a></div>
+      </article>
+    </div>
+  </section>
+  </div><!-- /page-software -->
+
   <div id="page-find">
   <!-- 1. Your computer -->
   <section class="card" id="mac-card">
-    <h2><span class="step">1</span><span class="en">Your computer</span><span class="zh">你的电脑</span></h2>
+    <h2><span class="step">2</span><span class="en">Your computer</span><span class="zh">你的电脑</span></h2>
     <div class="os-choice" id="os-choice" role="group" aria-label="Mac or Windows">
       <button type="button" data-os="mac" aria-pressed="false">Mac</button>
       <button type="button" data-os="windows" aria-pressed="false">Windows</button>
@@ -484,13 +563,14 @@
 
   <!-- 2. Models that fit -->
   <section class="card" id="fl-card">
-    <h2><span class="step">2</span><span class="en">Models that fit your computer</span><span class="zh">你的电脑装得下的模型</span></h2>
+    <h2><span class="step">3</span><span class="en">Models that fit your computer</span><span class="zh">你的电脑装得下的模型</span></h2>
     <details class="learn"><summary><span class="en">Which models are listed, and how they are ordered</span><span class="zh">列出了哪些模型、怎么排序</span></summary>
     <p class="en">Only models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral, Phi, gpt-oss and others)
        that Ollama can download. Whether a model fits is checked with this tool's own memory formula. Models are
        ordered by <strong>our score</strong> (benchmark results first, speed only counts when a model is too slow). You choose what to download.</p>
     <p class="zh">只列主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss 等）、并且 Ollama 能下载的模型。装不装得下由本工具自己的内存公式判断。模型按<strong>我们的评分</strong>排序（以榜单成绩为主，速度只在太慢时才扣分）。下载哪个由你决定。</p>
     </details>
+    <div class="app-line" id="fl-app"></div>
     <p class="muted" id="fl-choose"><span class="en">Choose your computer above first.</span><span class="zh">请先在上面选择你的电脑。</span></p>
     <div class="hidden" id="fl-body">
       <div id="fl-status" class="small muted"></div>
@@ -523,16 +603,17 @@
   </div>
 
   <div id="page-tune" class="hidden">
-  <!-- The model chosen on page 2 -->
+  <!-- The model chosen on page 3 -->
   <section class="card model-head" id="model-card">
     <div class="hidden" id="model-head"></div>
-    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 2</a> first.</span><span class="zh">请先在<a href="#find">第 2 页</a>选择你的电脑和一个模型。</span></p>
+    <div class="app-line" id="app-line"></div>
+    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 3</a> first.</span><span class="zh">请先在<a href="#find">第 3 页</a>选择你的电脑和一个模型。</span></p>
     <select id="model" aria-label="Model" hidden><option value=""></option></select>
   </section>
 
   <!-- 3. Set it up (command first) -->
   <section class="card hidden" id="setup-card">
-    <h2><span class="step">3</span><span id="setup-title"></span></h2>
+    <h2><span class="step">4</span><span id="setup-title"></span></h2>
     <div class="engine" id="plan-engine"></div>
     <div class="task" id="task-box">
     <h3><span class="en">Your task</span><span class="zh">你的任务</span></h3>
@@ -584,7 +665,7 @@
 
   <!-- 4. Details -->
   <section class="card hidden" id="plan-card">
-    <h2><span class="step">4</span><span class="en">More details: memory by context length</span><span class="zh">更多信息：各上下文长度需要的内存</span></h2>
+    <h2><span class="step">5</span><span class="en">More details: memory by context length</span><span class="zh">更多信息：各上下文长度需要的内存</span></h2>
     <p class="sub"><span class="en">For those who want to know more. You do not need this to set up the model.</span><span class="zh">想了解更多的话可以看这里；设置模型不需要看这些。</span></p>
     <details class="learn" id="plan-more"><summary><span class="en">Show the memory table</span><span class="zh">展开内存表</span></summary>
     <div class="facts plan-facts" id="plan-sub"></div>
@@ -681,7 +762,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2026-12-21a"></script>
-<script src="app.js?v=2026-12-21a"></script>
+<script src="calc.js?v=2027-01-01a"></script>
+<script src="app.js?v=2027-01-01a"></script>
 </body>
 </html>

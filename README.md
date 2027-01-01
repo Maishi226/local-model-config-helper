@@ -42,28 +42,33 @@ scripts in [`experiments/`](experiments/README.md#main-finding-llamacpp-and-mlx-
 - **On your computer:** `python3 -m http.server -d docs 8000`, then open `http://localhost:8000`.
   (Opening `docs/index.html` directly from disk does not work: the browser blocks loading the data files.)
 
-## The three pages
+## The four pages
 
 **Page 1 · Why a local model?** What a local model is good for and what to expect, how the website works, the privacy
 statement and a contact address.
 
-**Page 2 · Find a model**
+**Page 2 · Choose software**
 
-1. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
+1. **The software that runs the model**: LM Studio (recommended for beginners), Ollama, llama.cpp or mlx-lm (Macs only),
+   with who each one suits. The choice decides which steps page 4 shows; without a choice, the website uses Ollama.
+
+**Page 3 · Find a model**
+
+2. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
    Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM). Not sure? A pop-up shows how to find
    them (About This Mac, or Task Manager on Windows). The page
    shows the memory, how much of it the GPU can use (about 74%, see "Main limitations") and the memory bandwidth,
    each with its source.
-2. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
+3. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on its GPU with at least 4K tokens of
    context, ordered by **our score** for this computer (benchmark quality first, speed
-   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only). Each row shows the
+   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too. Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
-   website never downloads models itself. Click **Select** on a row to go to page 3 with that model.
+   website never downloads models itself. Click **Select** on a row to go to page 4 with that model.
 
-**Page 3 · Set the context length** (the chosen model is shown at the top)
+**Page 4 · Set the context length** (the chosen model is shown at the top)
 
-3. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
+4. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
    request needs (input + output) and get a recommended context length (`num_ctx` in Ollama), plus
    **one command** to paste into Terminal (Mac) or PowerShell (Windows): it checks that Ollama is installed and
    running, downloads the model, and makes a copy of it with this num_ctx (e.g. `qwen3:8b-16k`).
@@ -71,7 +76,11 @@ statement and a contact address.
    KV cache, the page says so and gives the manual steps. For MLX models there is nothing to set:
    no context length is needed (long inputs still cost memory and time, which the page says), and the page
    gives the command (download only) straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
-4. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
+   With **LM Studio**, **llama.cpp** or **mlx-lm**, the page shows how to set the recommended length there: the Context
+   Length setting of the model in LM Studio, one `llama-server` command with `-c`, or an `mlx_lm.chat` command with
+   `--max-kv-size` (you paste the name of the MLX model). The memory formula has only been checked with Ollama; for mlx-lm
+   no memory is predicted.
+5. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
    memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
    computer; for MLX models, our measurements. Technical explanations are folded and open on click.
 
@@ -115,7 +124,7 @@ measurement: [`experiments/`](experiments/).
 
 | File | What it does |
 |---|---|
-| `docs/index.html`, `docs/app.js` | The website (three pages, English and Chinese) |
+| `docs/index.html`, `docs/app.js` | The website (four pages, English and Chinese) |
 | `docs/calc.js` | The website's calculations: which models fit, memory by context length, num_ctx |
 | `docs/data/` | Copies of the data for the website (made by `tools/build_site.py`; do not edit) |
 | `data/models.json` | Our curated model list |
@@ -130,7 +139,7 @@ measurement: [`experiments/`](experiments/).
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
 | `.github/workflows/check.yml` | Runs on every push: checks the Mac and graphics card profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
-| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 2 |
+| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 3 |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |
 | `LICENSE`, `THIRD_PARTY_NOTICES.md` | MIT license; notices for material from llmfit and whichllm |

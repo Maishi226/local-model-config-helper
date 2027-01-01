@@ -4,7 +4,43 @@
 const $ = (id) => document.getElementById(id);
 // os: "mac" or "windows" (null until the user chooses). data holds both; hw / ours / models are the chosen one's.
 const state = { os: null, data: null, allModels: [], models: [], hw: null, ours: null, config: null,
-                fit: null, flAll: false, need: null, lang: "en" };
+                fit: null, flAll: false, need: null, lang: "en", app: "ollama" };
+
+// ---------- page 2: the software that runs the model ----------
+// Ollama is used until the visitor chooses. LM Studio and llama.cpp get the GGUF (llama.cpp) entries, which the memory
+// formula covers. mlx-lm gets the same models, but its memory is not predicted.
+const APPS = { lmstudio: "LM Studio", ollama: "Ollama", llamacpp: "llama.cpp", mlxlm: "mlx-lm" };
+const isOllama = () => state.app === "ollama";
+const isMlxLm = () => state.app === "mlxlm";
+const appName = () => APPS[state.app];
+const shortHf = (m) => (m.hf_name || m.name).split("/").pop();
+const modelTitle = (m) => isOllama() ? m.ollama_name : shortHf(m);
+function pickModels() {
+  state.models = state.os === "windows" || !isOllama() ? state.allModels.filter((m) => m.ctx.runner !== "mlx") : state.allModels;
+  if (isWin() && isMlxLm()) state.models = [];
+}
+function renderApp() {
+  const chosen = recall("ctx_tool_app");
+  for (const el of document.querySelectorAll(".sw")) el.classList.toggle("chosen", el.dataset.sw === chosen);
+  for (const el of document.querySelectorAll("button[data-app]")) el.setAttribute("aria-pressed", String(el.dataset.app === chosen));
+  const line = L(`Software: <strong>${appName()}</strong> · <a href="#software">Change</a>`,
+                 `运行软件：<strong>${appName()}</strong> · <a href="#software">更换</a>`);
+  $("app-line").innerHTML = line;
+  $("fl-app").innerHTML = line;
+}
+function setApp(app) {
+  // Keep the chosen model when moving between the MLX and the GGUF build of the same model.
+  const before = state.allModels.find((m) => m.ollama_name === ($("model").value || recall("ctx_tool_model")));
+  state.app = app;
+  store("ctx_tool_app", app);
+  if (!state.data) { renderApp(); return; }
+  pickModels();
+  if (before && !state.models.includes(before)) {
+    const twin = state.models.find((m) => m.hf_name === before.hf_name);
+    if (twin) { $("model").value = ""; store("ctx_tool_model", twin.ollama_name); }
+  }
+  if (state.os) renderAll(); else renderApp();
+}
 
 // ---------- language ----------
 function L(en, zh) { return state.lang === "zh-CN" ? zh : en; }
@@ -44,6 +80,7 @@ async function getJSON(url, optional) {
 }
 
 function renderAll() {
+  renderApp();
   renderHardware();
   renderFitList();
   fillModelSelect();
@@ -76,7 +113,7 @@ function setOS(os) {
   const d = state.data[os];
   state.hw = d.hw; state.ours = d.ours;
   // On Windows, Ollama runs llama.cpp by default: the MLX entries are for Macs only.
-  state.models = os === "windows" ? state.allModels.filter((m) => m.ctx.runner !== "mlx") : state.allModels;
+  pickModels();
   store("ctx_tool_os", os);
   const last = recall(OS_KEY[os]);
   state.config = (last && state.hw.configs.find((x) => x.profile === last)) || null;
@@ -171,7 +208,7 @@ function renderHardware() {
                : L(`${pct}% of memory, suggested`, `按内存的 ${pct}% 估计`)}`) +
     fact(win ? L("Graphics memory bandwidth", "显存带宽") : L("Memory bandwidth", "内存带宽"), `${cfg.bandwidth_gbps} GB/s`,
          chip.bandwidth_official ? link(chip.bandwidth_source, maker) + speed : notPublished);
-  $("gpu-support").classList.toggle("hidden", !chip.ollama_windows);
+  $("gpu-support").classList.toggle("hidden", !chip.ollama_windows || !isOllama());
   const gpuDocs = (text) => link("https://docs.ollama.com/gpu", text);
   if (chip.ollama_windows) $("gpu-support").innerHTML = chip.ollama_windows === "rocm_list"
     ? L(`This card is on ${gpuDocs("Ollama's list of AMD cards for Windows")}. It needs a recent AMD driver. Not tested by us.`,
@@ -215,15 +252,23 @@ function renderFitList() {
   state.fit = Calc.fitList(state.models, cfg.gpu_usable_gb, null);
   const d = state.fit;
   const ourOf = (m) => (ours && ours.ranked[m.ollama_name]) || null;          // [rank, score]
+  if (isWin() && isMlxLm()) {
+    $("fl-status").innerHTML = `<div class="notice">${L(`<strong>mlx-lm only runs on Macs with an Apple chip.</strong> <a href="#software">Choose other software on page 2</a>.`,
+      `<strong>mlx-lm 只能在 Apple 芯片的 Mac 上运行。</strong>请<a href="#software">在第 2 页换一个软件</a>。`)}</div>`;
+    $("fl-table").innerHTML = ""; $("fl-more").classList.add("hidden");
+    return;
+  }
   const total = state.models.length, n = d.models.length, minK = kLabel(Calc.MIN_USEFUL_CTX);
 
   let status = L(
     `${n} of the ${total} models in our list fit on ${thisPC()}'s GPU (about ${gb(cfg.gpu_usable_gb)})` + (isWin()
       ? `, with at least ${minK} of context. Fit, speed and ranking are calculated, not tested on a Windows PC.`
+      : !isOllama() ? `, with at least ${minK} of context.` + (isMlxLm() ? " This is worked out for the GGUF version; the MLX version you download may be a little larger or smaller." : "")
       : `: llama.cpp models with at least ${minK} of context; for MLX builds only the model itself is checked, since
          MLX memory cannot be predicted yet.`),
     `我们列表里的 ${total} 个模型中，有 ${n} 个装得下${thisPC()}的 GPU（约 ${gb(cfg.gpu_usable_gb)}）` + (isWin()
       ? `，要求至少放得下 ${minK} 的上下文。能不能放下、速度和排名都是算出来的，没有在 Windows 电脑上测试过。`
+      : !isOllama() ? `，要求至少放得下 ${minK} 的上下文。` + (isMlxLm() ? "这是按 GGUF 版本算的，你下载的 MLX 版本可能稍大或稍小。" : "")
       : `：llama.cpp 模型要求至少放得下 ${minK} 的上下文；MLX 版本只检查模型本身放不放得下，因为 MLX 的内存目前无法预测。`));
   if (!ours) {
     status += `<div class="notice">${L(`<strong>No ranking for ${thisPC()} yet.</strong> Models are listed by size.`,
@@ -243,6 +288,8 @@ function renderFitList() {
       return a.i - b.i;                                   // no benchmark data: after the rest, biggest first
     }).map((x) => x.m);
   }
+  // Without the MLX builds the stored ranks have gaps, so count again.
+  const rankOf = new Map(ordered.map((m, i) => [m.ollama_name, i + 1]));
   const rows = ordered.filter((m) => !q ||
     [m.hf_name, m.name, m.ollama_name, m.family, m.parameter_count].join(" ").toLowerCase().includes(q));
   const shown = (state.flAll || q) ? rows : rows.slice(0, FL_SHOW);
@@ -261,7 +308,7 @@ function renderFitList() {
              `<th>${L("Next", "下一步")}</th></tr></thead><tbody>`;
   for (const m of shown) {
     const mt = m.mlx_measured_top;
-    const ctx = m.max_ctx == null
+    const ctx = isMlxLm() ? `<span class="small muted">${L("Not predicted", "不预测")}</span>` : m.max_ctx == null
       ? (mt ? `<span class="small">${L(`Measured: ${Number(mt.max_gib).toFixed(1)} GiB at ${num(mt.input_tokens)} tokens`,
                                        `实测：${num(mt.input_tokens)} tokens 时 ${Number(mt.max_gib).toFixed(1)} GiB`)}</span>` +
               `<div class="small muted">${esc(mt.device || "")}</div>`
@@ -274,11 +321,11 @@ function renderFitList() {
         ` <span class="tag-easy">${L("No context length to set", "无需设置上下文长度")}</span>` : "";
     const o = ourOf(m);
     const ourCell = !ours ? "" : `<td class="score">` + (o
-      ? `${Math.round(o[1])}<div class="rank">#${o[0]}</div>`
+      ? `${Math.round(o[1])}<div class="rank">#${isOllama() ? o[0] : rankOf.get(m.ollama_name)}</div>`
       : (ours.unranked.includes(m.ollama_name)
         ? `<span class="small muted nobench">${L("No benchmark data", "无榜单数据")}</span>` : "&ndash;")) + `</td>`;
     html += `<tr>` + ourCell +
-      `<td><div class="mname">${esc(m.ollama_name)}${mlxTags}</div>` +
+      `<td><div class="mname">${esc(modelTitle(m))}${mlxTags}</div>` +
       `<div class="small muted">${esc(m.hf_name || m.name)}</div>` +
       (m.based_on ? `<div class="small" style="color:var(--accent)">${esc(m.based_on)}</div>` : "") + `</td>` +
       `<td class="num">${m.download_gb != null ? Number(m.download_gb).toFixed(1) + " GB" : "?"}</td>` +
@@ -299,22 +346,22 @@ $("fl-table").addEventListener("click", (e) => {
   }
 });
 
-// ---------- three pages ----------
+// ---------- four pages ----------
 function showPage() {
-  const page = { "#find": "find", "#tune": "tune" }[location.hash] || "why";      // no hash: the introduction
-  for (const p of ["why", "find", "tune"]) {
+  const page = { "#software": "software", "#find": "find", "#tune": "tune" }[location.hash] || "why";      // no hash: the introduction
+  for (const p of ["why", "software", "find", "tune"]) {
     $(`page-${p}`).classList.toggle("hidden", p !== page);
     $(`tab-${p}`).classList.toggle("active", p === page);
   }
   window.scrollTo(0, 0);
 }
 
-// ---------- the model chosen on page 2 (only models that fit the chosen computer) ----------
+// ---------- the model chosen on page 3 (only models that fit the chosen computer) ----------
 function fillModelSelect() {
   const select = $("model");
   const keep = select.value || recall("ctx_tool_model");
   const fits = state.fit ? state.fit.models : [];
-  // Hidden: the model is chosen on page 2 ("Select"); this only keeps the choice.
+  // Hidden: the model is chosen on page 3 ("Select"); this only keeps the choice.
   select.innerHTML = `<option value=""></option>` +
     fits.map((m) => `<option value="${esc(m.ollama_name)}">${esc(m.ollama_name)}</option>`).join("");
   if (keep && fits.some((m) => m.ollama_name === keep)) select.value = keep;
@@ -355,9 +402,12 @@ function noteText(n) {
                                    "模型本身就放不进 GPU 内存预算，所以任何上下文长度都放不下。请换一个更小或压缩程度更高的模型。");
     case "native": return L(`This model supports up to ${num(n.native)} tokens. Longer rows are shown for memory only; the model cannot use that much input.`,
                             `这个模型最多支持 ${num(n.native)} 个 token。更长的行只是列出内存供参考，模型用不了那么长的输入。`);
-    case "kv_quant": return L("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower answer quality on long inputs. Their memory figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value instead of 2) but have not been checked by measurement yet.",
+    case "kv_quant": if (!isOllama()) return L("q8_0 and q4_0 store the KV cache in less memory. They may lower answer quality on long inputs. Their memory figures follow llama.cpp's storage format and have not been checked by measurement yet.",
+                                                "q8_0 和 q4_0 用更少的内存存 KV 缓存，长输入时可能降低回答质量。它们的内存数字按 llama.cpp 的存储格式计算，还没有实测验证。");
+      return L("q8_0 and q4_0 store the KV cache in less memory, but Ollama only uses them when started with OLLAMA_FLASH_ATTENTION=1 and OLLAMA_KV_CACHE_TYPE. They may lower answer quality on long inputs. Their memory figures follow llama.cpp's storage format (1.0625 and 0.5625 bytes per value instead of 2) but have not been checked by measurement yet.",
                               "q8_0 和 q4_0 用更少的内存存 KV 缓存，但只有用 OLLAMA_FLASH_ATTENTION=1 和 OLLAMA_KV_CACHE_TYPE 启动 Ollama 时才会生效，长输入时可能降低回答质量。它们的内存数字按 llama.cpp 的存储格式计算（每个值 1.0625 和 0.5625 字节，f16 是 2 字节），还没有实测验证。");
-    case "vision": return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size: Ollama loads it onto the GPU together with the model.`,
+    case "vision": if (!isOllama()) return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size.`, `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小。`);
+      return L(`The vision part of this model (${n.gb.toFixed(2)} GiB) is included in the model size: Ollama loads it onto the GPU together with the model.`,
                             `这个模型的视觉部分（${n.gb.toFixed(2)} GiB）已算进模型大小：Ollama 会把它和模型一起加载到 GPU 上。`);
     case "mlx_not_predicted": return L(
       "MLX memory cannot be predicted yet. In our measurements (gemma4:12b, qwen3.5:4b, qwen3.5:9b) it followed the formula up to about 8K tokens of input. Above 8K it no longer did: qwen3.5 grew 1.2 to 1.3 times faster than the formula, and gemma4:12b jumped in steps of 0.3125 GiB (320 MiB): repeats at the same length sometimes landed on different steps, e.g. 7.90 vs 8.22 GiB at about 9,760 tokens; between the steps it grew about as the formula says. We have not pinned down why, so we show no predicted figures rather than wrong ones. Where we measured a model ourselves, the measurements are shown below.",
@@ -382,6 +432,8 @@ function recText(r) {
                          `把上下文长度设为 ${num(r.num_ctx)}：够 ${num(r.need)} 个 token 用，而且不多。这个模型加载时就会为整个上下文长度预留内存，所以每多一个 token 都要占内存，用不用都一样。`);
     case "quant": return L(`Set the context length to ${num(r.num_ctx)} with a ${r.kv_type} KV cache (the ${r.kv_type} memory figures follow llama.cpp's storage format but have not been checked by measurement yet): with the default f16 cache it would not fit.`,
                            `把上下文长度设为 ${num(r.num_ctx)}，并使用 ${r.kv_type} KV 缓存（${r.kv_type} 的内存数字按 llama.cpp 的存储格式计算，还没有实测验证）：用默认的 f16 缓存放不下。`);
+    case "mlxlm": return L(`Limit the context to ${num(r.num_ctx)}: enough for ${num(r.need)} tokens, and no bigger. When the conversation gets longer than this, mlx-lm drops the older part.`,
+                           `把上下文限制为 ${num(r.num_ctx)}：够 ${num(r.need)} 个 token 用，而且不多。对话超过这个长度时，mlx-lm 会丢掉较早的内容。`);
     default: return r.message;
   }
 }
@@ -431,7 +483,7 @@ function renderModelHead(p, mlx) {
   const chip = chipOf(cfg);
   $("model-head").innerHTML =
     `<div class="label">${L("Your model", "你选的模型")}</div>` +
-    `<div class="row2"><div><div class="name">${esc(p.model)}</div>` +
+    `<div class="row2"><div><div class="name">${esc(modelTitle(selectedModel()))}</div>` +
     `<div class="muted">${esc(p.hf_name)} · ${esc(chip ? chip.chip : "")}, ${cfg.memory_gb} GB</div>` +
     `<div class="small muted">${headFacts(selectedModel(), p)}</div>` +
     `<div class="tags">${mlx ? `<span class="tag-mlx">MLX</span> <span class="tag-easy">${L("No context length to set", "无需设置上下文长度")}</span>`
@@ -482,6 +534,12 @@ function renderPlan(need) {
   store("ctx_tool_model", model.ollama_name);
   state.need = need == null ? null : need;
   const p = Calc.plan(model, state.config.gpu_usable_gb, state.need, state.os);
+  if (isMlxLm()) {                                         // no memory prediction: only the length the task needs
+    const r = p.recommendation;
+    p.memory_predicted = false;
+    p.note_ids = [{ id: "mlx_not_predicted" }];
+    if (r && r.reason !== "too_long") p.recommendation = { need: r.need, fits: true, reason: "mlxlm", num_ctx: r.num_ctx };
+  }
   const mlx = p.runner === "mlx";
   renderModelHead(p, mlx);
   $("setup-title").textContent = mlx ? L("Download and run it", "下载并运行") : L("Set the context length", "设置上下文长度");
@@ -491,7 +549,7 @@ function renderPlan(need) {
   const pct = Math.round(state.hw.gpu_usable.fraction * 100);
   $("plan-sub").innerHTML =
     fact(L("Model", "模型"), esc(p.model), esc(p.hf_name), "wide") +
-    fact(L("Engine", "运行方式"), mlx ? "MLX" : "GGUF / llama.cpp") +
+    fact(L("Engine", "运行方式"), mlx || isMlxLm() ? "MLX" : "GGUF / llama.cpp") +
     fact(L("Model size", "模型大小"), gb(p.weights_gb + (p.projector_gb || 0)),
          (p.projector_gb ? L(`incl. vision part ${gb(p.projector_gb)} · `, `含视觉部分 ${gb(p.projector_gb)} · `) : "") +
          L(`+ runtime ${gb(p.overhead_gb)}`, `+ 运行开销 ${gb(p.overhead_gb)}`)) +
@@ -510,9 +568,12 @@ function renderPlan(need) {
         `<strong class="big">这个模型不用设置上下文长度。</strong>它会完整读取你的输入。但内存仍会随对话里的内容增长，长输入也会很慢：内存小的 Mac 不要一次贴入很长的文档。<div class="small" style="margin-top:6px">在 16 GB 的 M4 上实测：什么都不设，Gemma 4 12B（MLX）读完了 20,664 token 的文档，并回答正确。输入约 32,750 token 时，它要等约 7.5 分钟才开始回答，内存从 7.7 GiB 涨到 9.2 GiB。</div>`)
     : L(`<strong class="big">This model needs a context length.</strong>
          It takes the memory for the whole context length as soon as it loads, however short your input is. So set
-         it just big enough for your task: choose your task below and you get one command that sets it up.
-         <div class="small" style="margin-top:6px">${defaultCtxNote(p.gpu_limit_gb).en}</div>`,
-        `<strong class="big">这个模型需要设置上下文长度。</strong>它一加载就按整个上下文长度占用内存，不管你的输入有多短。所以要设得刚好够你的任务用：在下面选择你的任务，就会得到一条完成设置的命令。<div class="small" style="margin-top:6px">${defaultCtxNote(p.gpu_limit_gb).zh}</div>`);
+         it just big enough for your task: choose your task below and ${isOllama() ? "you get one command that sets it up" : `we show you how to set it in ${appName()}`}.
+         <div class="small" style="margin-top:6px">${(isOllama() ? defaultCtxNote(p.gpu_limit_gb) : appCtxNote()).en}</div>`,
+        `<strong class="big">这个模型需要设置上下文长度。</strong>它一加载就按整个上下文长度占用内存，不管你的输入有多短。所以要设得刚好够你的任务用：在下面选择你的任务，${isOllama() ? "就会得到一条完成设置的命令" : `我们会教你怎么在 ${appName()} 里设置`}。<div class="small" style="margin-top:6px">${(isOllama() ? defaultCtxNote(p.gpu_limit_gb) : appCtxNote()).zh}</div>`);
+  if (isMlxLm()) $("plan-engine").innerHTML = L(`<strong class="big">Set a limit for the context length.</strong>
+         With mlx-lm, memory grows with the conversation. A limit that is just big enough for your task keeps it under control: choose your task below.`,
+        `<strong class="big">给上下文长度设一个上限。</strong>用 mlx-lm 时，内存会随对话变长而增加。设一个刚好够任务用的上限，就能控制住内存：在下面选择你的任务。`);
   $("plan-layout").innerHTML = !p.layout ? "" :
     `<details class="more"><summary>${L("Model details", "模型结构")}</summary><ul class="layout small">` +
     layoutLines(p.layout).map((l) => `<li>${esc(l)}</li>`).join("") + `</ul></details>`;
@@ -560,6 +621,87 @@ function moreNotes(list) {
   return list.length ? `<li style="list-style:none;margin-left:-18px"><details class="more"><summary>${L("More notes", "更多说明")}</summary><ul>` +
     list.map((n) => `<li>${esc(n)}</li>`).join("") + `</ul></details></li>` : "";
 }
+
+function appCtxNote() {
+  return state.app === "lmstudio"
+    ? { en: "If you don't set it, LM Studio uses its own default, which may be too short for your task.", zh: "如果不设置，LM Studio 会用它自己的默认值，可能不够你的任务用。" }
+    : { en: "If you don't set it, llama.cpp starts from the longest length the model supports, which can take far more memory than you need.",
+        zh: "如果不设置，llama.cpp 会从模型支持的最大长度开始，可能比你需要的多占很多内存。" };
+}
+
+// ---------- steps for LM Studio, llama.cpp and mlx-lm ----------
+// Files in gguf_sources that are another version of the model than the one in our list: let the user search instead.
+const WRONG_GGUF = new Set(["command-r", "phi3"]);
+function ggufRepo(m) {
+  if (WRONG_GGUF.has(m.ollama_name)) return null;
+  const all = m.gguf_sources || [];
+  // gpt-oss has no Q4_K_M file; ggml-org's repository holds only the original-precision one.
+  return (m.family === "gpt-oss" || m.ollama_name.startsWith("gpt-oss")) ? all.find((r) => r.startsWith("ggml-org/")) || all[0] || null : all[0] || null;
+}
+const hfSearch = (library, text) => `https://huggingface.co/models?library=${library}&search=${encodeURIComponent(text)}`;
+const ext = (url, text, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${text} &#8599;</a>`;
+const copyLine = (code, id) => `<div class="run-line"><code${id ? ` id="${id}"` : ""}>${esc(code)}</code><button type="button" class="secondary" data-copy="${esc(code)}"${id ? ` id="${id}-copy"` : ""}>${L("Copy", "复制")}</button></div>`;
+const mlxCommand = (repo, n) => `~/mlx-lm/bin/mlx_lm.chat --model ${repo} --max-kv-size ${n} --max-tokens ${Math.min(4096, Math.floor(n / 2))}`;
+function openTerminal() {
+  const key = (k) => `<kbd>${k}</kbd>`;
+  return isWin() ? L(`Click the <strong>Start</strong> menu, type <strong>PowerShell</strong> and press ${key("Enter")}.`, `点<strong>开始</strong>菜单，输入 <strong>PowerShell</strong>，按 ${key("Enter")}。`)
+    : L(`Press ${key("&#8984; Command")} + ${key("Space")}, type <strong>Terminal</strong> and press ${key("Return")}.`, `按 ${key("&#8984; Command")} + ${key("空格")}，输入<strong>终端</strong>（或 Terminal），按 ${key("回车")}。`);
+}
+function appSteps(m, r) {
+  const win = isWin(), n = r.num_ctx, kv = r.kv_type && r.kv_type !== "f16" ? r.kv_type : null;
+  const size = m.download_gb == null ? "" : `${Number(m.download_gb).toFixed(1)} GB`;
+  const p = (en, zh) => `<p>${L(en, zh)}</p>`;
+  const small = (en, zh) => `<p class="small muted">${L(en, zh)}</p>`;
+  const repo = ggufRepo(m), name = shortHf(m);
+  const terminal = [L(win ? "Open PowerShell" : "Open Terminal", win ? "打开 PowerShell" : "打开“终端”"), `<p>${openTerminal()}</p>`];
+  let steps;
+  if (state.app === "lmstudio") {
+    steps = [
+      [L("Install LM Studio", "安装 LM Studio"), p("Install it and open it once.", "安装后打开一次。") + ext("https://lmstudio.ai/download", L("Download LM Studio", "下载 LM Studio"), "btn-link")],
+      [L("Download the model", "下载模型"), p("In LM Studio, open the model search, paste this name and press Enter:", "在 LM Studio 里打开模型搜索，粘贴这个名字，按回车：") + copyLine(repo || `${name} GGUF`) +
+        p(`Choose the <strong>GGUF</strong> version${size ? ` closest to <strong>${size}</strong>` : ""} and download it.`, `选择 <strong>GGUF</strong> 格式${size ? `、大小最接近 <strong>${size}</strong>` : ""}的版本，然后下载。`)],
+      [L(`Set the context length to ${num(n)}`, `把上下文长度设为 ${num(n)}`),
+        p("Open <strong>My Models</strong>, click the <strong>gear</strong> next to the model and open <strong>Load</strong>. Set <strong>Context Length</strong> to:", "打开 <strong>My Models</strong>（我的模型），点模型旁边的<strong>齿轮</strong>，再打开 <strong>Load</strong>（加载）。把 <strong>Context Length</strong>（上下文长度）设为：") + copyLine(String(n)) +
+        (kv ? p(`In the same place, turn on <strong>Flash Attention</strong> and set both <strong>K Cache Quantization Type</strong> and <strong>V Cache Quantization Type</strong> to <strong>${kv}</strong>. Without this, the context length does not fit. If you can't see them, turn on <strong>Show advanced settings</strong>.`,
+                `在同一个地方打开 <strong>Flash Attention</strong>，再把 <strong>K Cache Quantization Type</strong> 和 <strong>V Cache Quantization Type</strong> 都设为 <strong>${kv}</strong>。不设的话，这个长度放不下。看不到这些选项时，先打开 <strong>Show advanced settings</strong>（显示高级设置）。`) : "") +
+        small("LM Studio remembers this for the model. If the model is already loaded, unload it and load it again.", "LM Studio 会为这个模型记住设置。如果模型已经加载，要先卸载再重新加载。")],
+      [L("Start chatting", "开始聊天"), p("Open <strong>Chat</strong>, choose the model at the top and type your question.", "打开 <strong>Chat</strong>（聊天），在顶部选择这个模型，然后输入你的问题。") +
+        small("LM Studio shows its own memory estimate, which may differ from ours.", "LM Studio 会显示它自己的内存估算，可能和我们的不一样。")],
+    ];
+  } else if (state.app === "llamacpp") {
+    const cmd = `llama-server ${repo ? `-hf ${repo}` : `-m ${L("your-model.gguf", "你的模型.gguf")}`} -c ${n} -np 1${kv ? ` -fa on -ctk ${kv} -ctv ${kv}` : ""} --port 8080`;
+    steps = [terminal,
+      [L("Install llama.cpp", "安装 llama.cpp"), p(win ? "Paste this and press Enter. Then open a new PowerShell window." : "Paste this and press Return. It needs Homebrew.", win ? "粘贴这条命令，按回车。装好后打开一个新的 PowerShell 窗口。" : "粘贴这条命令，按回车。需要先装好 Homebrew。") +
+        copyLine(win ? "winget install llama.cpp" : "brew install llama.cpp") + (win ? "" : `<p class="small">${ext("https://brew.sh/", L("Get Homebrew", "安装 Homebrew"))}</p>`)],
+      [L(`Start the model with a context length of ${num(n)}`, `用 ${num(n)} 的上下文长度启动模型`),
+        (repo ? p(`Paste this. The first time, it also downloads the model${size ? ` (about ${size})` : ""}.`, `粘贴这条命令。第一次运行时会同时下载模型${size ? `（约 ${size}）` : ""}。`)
+              : `<p>${L("First download a GGUF file of this model", "先下载这个模型的 GGUF 文件")}${size ? L(`, close to ${size}`, `，大小接近 ${size}`) : ""}：${ext(hfSearch("gguf", name), L("search on Hugging Face", "在 Hugging Face 搜索"))}</p>` + p("Then run this, with the path of your file:", "然后运行这条命令，把文件名换成你下载的文件的路径：")) + copyLine(cmd) +
+        `<p class="small muted"><code>-c ${n}</code> ${L("is the context length.", "就是上下文长度。")}${kv ? " " + L(`<code>-ctk</code> and <code>-ctv</code> store the KV cache as ${kv}; without them it does not fit.`, `<code>-ctk</code> 和 <code>-ctv</code> 用 ${kv} 格式存 KV 缓存，不加就放不下。`) : ""}</p>`],
+      [L("Start chatting", "开始聊天"), `<p>${L("Keep that window open. When the model has loaded, open this address in your browser:", "不要关掉那个窗口。模型加载好以后，在浏览器里打开这个地址：")} ${ext("http://127.0.0.1:8080", "http://127.0.0.1:8080")}</p>` +
+        small("To stop, press Ctrl + C in the window. Next time, only do step 3.", "要停止时，在那个窗口里按 Ctrl + C。下次打开终端后，只要做第 3 步。")],
+    ];
+  } else {
+    steps = [terminal,
+      [L("Install mlx-lm", "安装 mlx-lm"), p("Paste this and press Return. It needs Python 3.", "粘贴这条命令，按回车。需要先装好 Python 3。") + copyLine("python3 -m venv ~/mlx-lm && ~/mlx-lm/bin/pip install -U mlx-lm")],
+      [L("Find the MLX version of the model", "找到这个模型的 MLX 版本"), `<p>${ext(hfSearch("mlx", name), L(`Search for ${esc(name)} on Hugging Face`, `在 Hugging Face 搜索 ${esc(name)}`))}</p>` +
+        p("Choose a 4-bit version, copy its full name and paste it here:", "选一个 4bit 的版本，复制它的完整名字，粘贴到这里：") +
+        `<input type="text" class="repo-in" id="mlx-repo" data-n="${n}" autocomplete="off" spellcheck="false" placeholder="mlx-community/..." aria-label="${L("Name of the MLX model", "MLX 模型的名字")}">`],
+      [L(`Start it with a limit of ${num(n)}`, `用 ${num(n)} 的上限启动`), `<div id="mlx-wait">${p("Paste the model's name in step 3 first; the command then appears here.", "先在第 3 步粘贴模型名字，命令就会出现在这里。")}</div><div id="mlx-ready" class="hidden">` +
+        p("Paste this in Terminal, then type your question. The first time, it also downloads the model.", "把它粘贴到“终端”，然后直接输入问题。第一次运行时会同时下载模型。") + copyLine("-", "mlx-cmd") +
+        `</div><p class="small muted"><code>--max-kv-size ${n}</code> ${L("is the context limit. Type q to leave.", "就是上下文上限。输入 q 退出。")}</p>`],
+    ];
+  }
+  return `<h4 class="cmd-title">${L(`Set it up in ${appName()}`, `在 ${appName()} 里设置`)}</h4><ol class="setup-steps">` +
+    steps.map(([title, body]) => `<li><div class="st">${title}</div>${body}</li>`).join("") + `</ol>`;
+}
+$("rec").addEventListener("input", (e) => {
+  if (e.target.id !== "mlx-repo") return;
+  const repo = e.target.value.trim().replace(/^https?:\/\/huggingface\.co\//, "").replace(/\/$/, "");
+  const ok = /^[A-Za-z0-9][\w.-]*\/[A-Za-z0-9][\w.-]*$/.test(repo);
+  $("mlx-wait").classList.toggle("hidden", ok);
+  $("mlx-ready").classList.toggle("hidden", !ok);
+  if (ok) { const cmd = mlxCommand(repo, e.target.dataset.n); $("mlx-cmd").textContent = cmd; $("mlx-cmd-copy").dataset.copy = cmd; }
+});
 
 // One command to paste into Terminal (Mac) or PowerShell (Windows): checks Ollama, downloads the model and (llama.cpp models)
 // makes a copy of it with num_ctx set. It never changes Ollama's own settings (KV cache type).
@@ -713,6 +855,14 @@ function renderRecommendation(r) {
     $("rec").innerHTML = `<div class="rec no"><strong>${L("No setting fits.", "没有能放下的设置。")}</strong> ${esc(recText(r))}</div>`;
     return;
   }
+  if (!isOllama()) {
+    $("rec").innerHTML = `<div class="rec ok"><div class="small muted">${L("Recommended", "推荐")}</div>
+      <div class="big">${L("Context length", "上下文长度")} = ${num(r.num_ctx)}</div>
+      <p style="margin:4px 0 0">${esc(recText(r))} ${isMlxLm() ? "" : L(`Memory: about ${gb(r.total_gb)} in total (KV cache ${gb(r.kv_gb)}, ${esc(r.kv_type)}).`,
+                                                     `内存：总共约 ${gb(r.total_gb)}（KV 缓存 ${gb(r.kv_gb)}，${esc(r.kv_type)}）。`)}</p>
+      ${appSteps(selectedModel(), r)}</div>`;
+    return;
+  }
   const steps = r.steps.map((s) => `<h4>${esc(stepTitle(s.title))}</h4><pre>${esc(s.code)}</pre>`).join("");
   $("rec").innerHTML = `<div class="rec ok"><div class="small muted">${L("Recommended", "推荐")}</div>
       <div class="big">${L("Context length", "上下文长度")} = ${num(r.num_ctx)}</div>
@@ -751,6 +901,10 @@ $("mac-help").addEventListener("click", (e) => { if (e.target === $("mac-help"))
 
 // ---------- wiring ----------
 window.addEventListener("hashchange", showPage);
+$("sw-grid").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-app]");
+  if (btn) { setApp(btn.dataset.app); location.hash = "#find"; }
+});
 for (const b of document.querySelectorAll(".langs button")) b.addEventListener("click", () => setLang(b.dataset.lang));
 for (const b of document.querySelectorAll("#os-choice button")) b.addEventListener("click", () => {
   if (state.data && b.dataset.os !== state.os) setOS(b.dataset.os);
@@ -794,6 +948,8 @@ $("need").addEventListener("keydown", (e) => { if (e.key === "Enter") $("recomme
   const saved = recall("ctx_tool_lang");
   setLang(saved || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh-CN" : "en"));
   showPage();
+  if (APPS[recall("ctx_tool_app")]) state.app = recall("ctx_tool_app");
+  renderApp();
   try {
     const [models, macs, macOurs, cards, winOurs] = await Promise.all([
       getJSON("data/models.json"),
