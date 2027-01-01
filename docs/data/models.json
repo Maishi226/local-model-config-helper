@@ -311,6 +311,10 @@
     "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
     "mradermacher/DeepSeek-Coder-V2-Lite-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
+    "quant": "IQ4_XS"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -589,6 +593,10 @@
     "bartowski/Falcon3-1B-Instruct-GGUF",
     "mradermacher/Falcon3-1B-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "bartowski/Falcon3-1B-Instruct-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -668,6 +676,10 @@
    "gguf_sources": [
     "mradermacher/falcon-7b-instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "mradermacher/falcon-7b-instruct-GGUF",
+    "quant": "IQ4_XS"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -823,6 +835,10 @@
    "gguf_sources": [
     "ggml-org/gemma-3-270m-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "ggml-org/gemma-3-270m-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1067,6 +1083,10 @@
     "ggml-org/gemma-3n-E2B-it-GGUF",
     "unsloth/gemma-3n-E2B-it-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "ggml-org/gemma-3n-E2B-it-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1189,6 +1209,10 @@
     "bartowski/gemma-2-9b-it-GGUF",
     "mradermacher/gemma-2-9b-it-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "bartowski/gemma-2-9b-it-GGUF",
+    "quant": "Q4_K_S"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1657,6 +1681,10 @@
     "unsloth/gemma-4-31B-it-GGUF",
     "mradermacher/gemma-4-31B-it-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/gemma-4-31B-it-GGUF",
+    "quant": "Q4_K_M"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1697,6 +1725,10 @@
     "bartowski/glm-4-9b-chat-GGUF",
     "mradermacher/glm-4-9b-chat-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "bartowski/glm-4-9b-chat-GGUF",
+    "quant": "Q4_K_S"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1738,6 +1770,10 @@
     "ggml-org/gpt-oss-20b-GGUF",
     "mradermacher/gpt-oss-20b-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "ggml-org/gpt-oss-20b-GGUF",
+    "quant": "MXFP4"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1778,6 +1814,10 @@
     "unsloth/gpt-oss-120b-GGUF",
     "ggml-org/gpt-oss-120b-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "ggml-org/gpt-oss-120b-GGUF",
+    "quant": "MXFP4"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1854,6 +1894,10 @@
    "gguf_sources": [
     "unsloth/granite-4.0-350m-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/granite-4.0-350m-GGUF",
+    "quant": "BF16"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1893,6 +1937,10 @@
    "gguf_sources": [
     "unsloth/granite-4.0-h-1b-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/granite-4.0-h-1b-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1932,6 +1980,10 @@
    "gguf_sources": [
     "unsloth/granite-4.0-1b-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/granite-4.0-1b-GGUF",
+    "quant": "BF16"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2332,6 +2384,10 @@
     "unsloth/Llama-3.2-1B-Instruct-GGUF",
     "mradermacher/Llama-3.2-1B-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2647,6 +2703,10 @@
     "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
     "ggml-org/Llama-4-Scout-17B-16E-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
+    "quant": "Q4_K_M"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -3280,6 +3340,10 @@
    "gguf_sources": [
     "TheBloke/phi-2-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "TheBloke/phi-2-GGUF",
+    "quant": "Q4_0"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3442,6 +3506,10 @@
     "unsloth/Phi-4-mini-reasoning-GGUF",
     "mradermacher/Phi-4-mini-reasoning-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Phi-4-mini-reasoning-GGUF",
+    "quant": "Q6_K"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3602,6 +3670,10 @@
     "unsloth/Phi-4-reasoning-GGUF",
     "mradermacher/Phi-4-reasoning-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Phi-4-reasoning-GGUF",
+    "quant": "Q5_K_M"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3765,6 +3837,10 @@
     "ggml-org/Qwen3-0.6B-GGUF",
     "mradermacher/Qwen3-0.6B-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Qwen3-0.6B-GGUF",
+    "quant": "Q6_K"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3847,6 +3923,10 @@
     "ggml-org/Qwen3.5-0.8B-GGUF",
     "mradermacher/Qwen3.5-0.8B-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Qwen3.5-0.8B-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4008,6 +4088,10 @@
     "ggml-org/Qwen3-1.7B-GGUF",
     "mradermacher/Qwen3-1.7B-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Qwen3-1.7B-GGUF",
+    "quant": "Q6_K"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4129,6 +4213,10 @@
     "unsloth/Qwen3.5-2B-GGUF",
     "mradermacher/Qwen3.5-2B-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/Qwen3.5-2B-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5811,6 +5899,10 @@
     "bartowski/SmolLM2-135M-Instruct-GGUF",
     "mradermacher/SmolLM2-135M-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/SmolLM2-135M-Instruct-GGUF",
+    "quant": "F16"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5852,6 +5944,10 @@
     "bartowski/SmolLM2-1.7B-Instruct-GGUF",
     "mradermacher/SmolLM2-1.7B-Instruct-GGUF"
    ],
+   "gguf_pick": {
+    "repo": "unsloth/SmolLM2-1.7B-Instruct-GGUF",
+    "quant": "Q8_0"
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {

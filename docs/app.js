@@ -634,10 +634,10 @@ function appCtxNote() {
 const WRONG_GGUF = new Set(["command-r", "phi3"]);
 function ggufRepo(m) {
   if (WRONG_GGUF.has(m.ollama_name)) return null;
-  const all = m.gguf_sources || [];
-  // gpt-oss has no Q4_K_M file; ggml-org's repository holds only the original-precision one.
-  return (m.family === "gpt-oss" || m.ollama_name.startsWith("gpt-oss")) ? all.find((r) => r.startsWith("ggml-org/")) || all[0] || null : all[0] || null;
+  // gguf_pick (data/models.json): where Q4_K_M from the first source is not the file closest to the one we calculate with.
+  return m.gguf_pick ? m.gguf_pick.repo : (m.gguf_sources || [])[0] || null;
 }
+const ggufQuant = (m) => m.gguf_pick ? m.gguf_pick.quant : "Q4_K_M";
 const hfSearch = (library, text) => `https://huggingface.co/models?library=${library}&search=${encodeURIComponent(text)}`;
 const ext = (url, text, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener">${text} &#8599;</a>`;
 const copyLine = (code, id) => `<div class="run-line"><code${id ? ` id="${id}"` : ""}>${esc(code)}</code><button type="button" class="secondary" data-copy="${esc(code)}"${id ? ` id="${id}-copy"` : ""}>${L("Copy", "复制")}</button></div>`;
@@ -652,14 +652,15 @@ function appSteps(m, r) {
   const size = m.download_gb == null ? "" : `${Number(m.download_gb).toFixed(1)} GB`;
   const p = (en, zh) => `<p>${L(en, zh)}</p>`;
   const small = (en, zh) => `<p class="small muted">${L(en, zh)}</p>`;
-  const repo = ggufRepo(m), name = shortHf(m);
+  const repo = ggufRepo(m), name = shortHf(m), quant = ggufQuant(m);
   const terminal = [L(win ? "Open PowerShell" : "Open Terminal", win ? "打开 PowerShell" : "打开“终端”"), `<p>${openTerminal()}</p>`];
   let steps;
   if (state.app === "lmstudio") {
     steps = [
       [L("Install LM Studio", "安装 LM Studio"), p("Install it and open it once.", "安装后打开一次。") + ext("https://lmstudio.ai/download", L("Download LM Studio", "下载 LM Studio"), "btn-link")],
       [L("Download the model", "下载模型"), p("In LM Studio, open the model search, paste this name and press Enter:", "在 LM Studio 里打开模型搜索，粘贴这个名字，按回车：") + copyLine(repo || `${name} GGUF`) +
-        p(`Choose the <strong>GGUF</strong> version${size ? ` closest to <strong>${size}</strong>` : ""} and download it.`, `选择 <strong>GGUF</strong> 格式${size ? `、大小最接近 <strong>${size}</strong>` : ""}的版本，然后下载。`)],
+        (repo ? p(`Choose the <strong>${quant}</strong> version${size ? ` (about ${size} in total)` : ""} and download it.`, `选择 <strong>${quant}</strong> 版本${size ? `（总共约 ${size}）` : ""}，然后下载。`)
+              : p(`Choose the <strong>GGUF</strong> version${size ? ` closest to <strong>${size}</strong>` : ""} and download it.`, `选择 <strong>GGUF</strong> 格式${size ? `、大小最接近 <strong>${size}</strong>` : ""}的版本，然后下载。`))],
       [L(`Set the context length to ${num(n)}`, `把上下文长度设为 ${num(n)}`),
         p("Open <strong>My Models</strong>, click the <strong>gear</strong> next to the model and open <strong>Load</strong>. Set <strong>Context Length</strong> to:", "打开 <strong>My Models</strong>（我的模型），点模型旁边的<strong>齿轮</strong>，再打开 <strong>Load</strong>（加载）。把 <strong>Context Length</strong>（上下文长度）设为：") + copyLine(String(n)) +
         (kv ? p(`In the same place, turn on <strong>Flash Attention</strong> and set both <strong>K Cache Quantization Type</strong> and <strong>V Cache Quantization Type</strong> to <strong>${kv}</strong>. Without this, the context length does not fit. If you can't see them, turn on <strong>Show advanced settings</strong>.`,
@@ -669,13 +670,13 @@ function appSteps(m, r) {
         small("LM Studio shows its own memory estimate, which may differ from ours.", "LM Studio 会显示它自己的内存估算，可能和我们的不一样。")],
     ];
   } else if (state.app === "llamacpp") {
-    const cmd = `llama-server ${repo ? `-hf ${repo}` : `-m ${L("your-model.gguf", "你的模型.gguf")}`} -c ${n} -np 1${kv ? ` -fa on -ctk ${kv} -ctv ${kv}` : ""} --port 8080`;
+    const cmd = `llama-server ${repo ? `-hf ${repo}${quant === "Q4_K_M" ? "" : ":" + quant}` : `-m ${L("your-model.gguf", "你的模型.gguf")}`} -c ${n} -np 1${kv ? ` -fa on -ctk ${kv} -ctv ${kv}` : ""} --port 8080`;
     steps = [terminal,
       [L("Install llama.cpp", "安装 llama.cpp"), p(win ? "Paste this and press Enter. Then open a new PowerShell window." : "Paste this and press Return. It needs Homebrew.", win ? "粘贴这条命令，按回车。装好后打开一个新的 PowerShell 窗口。" : "粘贴这条命令，按回车。需要先装好 Homebrew。") +
         copyLine(win ? "winget install llama.cpp" : "brew install llama.cpp") + (win ? "" : `<p class="small">${ext("https://brew.sh/", L("Get Homebrew", "安装 Homebrew"))}</p>`)],
       [L(`Start the model with a context length of ${num(n)}`, `用 ${num(n)} 的上下文长度启动模型`),
         (repo ? p(`Paste this. The first time, it also downloads the model${size ? ` (about ${size})` : ""}.`, `粘贴这条命令。第一次运行时会同时下载模型${size ? `（约 ${size}）` : ""}。`)
-              : `<p>${L("First download a GGUF file of this model", "先下载这个模型的 GGUF 文件")}${size ? L(`, close to ${size}`, `，大小接近 ${size}`) : ""}：${ext(hfSearch("gguf", name), L("search on Hugging Face", "在 Hugging Face 搜索"))}</p>` + p("Then run this, with the path of your file:", "然后运行这条命令，把文件名换成你下载的文件的路径：")) + copyLine(cmd) +
+              : `<p>${L("First download a GGUF file of this model", "先下载这个模型的 GGUF 文件")}${size ? L(`, close to ${size}`, `，大小接近 ${size}`) : ""}${L(": ", "：")}${ext(hfSearch("gguf", name), L("search on Hugging Face", "在 Hugging Face 搜索"))}</p>` + p("Then run this, with the path of your file:", "然后运行这条命令，把文件名换成你下载的文件的路径：")) + copyLine(cmd) +
         `<p class="small muted"><code>-c ${n}</code> ${L("is the context length.", "就是上下文长度。")}${kv ? " " + L(`<code>-ctk</code> and <code>-ctv</code> store the KV cache as ${kv}; without them it does not fit.`, `<code>-ctk</code> 和 <code>-ctv</code> 用 ${kv} 格式存 KV 缓存，不加就放不下。`) : ""}</p>`],
       [L("Start chatting", "开始聊天"), `<p>${L("Keep that window open. When the model has loaded, open this address in your browser:", "不要关掉那个窗口。模型加载好以后，在浏览器里打开这个地址：")} ${ext("http://127.0.0.1:8080", "http://127.0.0.1:8080")}</p>` +
         small("To stop, press Ctrl + C in the window. Next time, only do step 3.", "要停止时，在那个窗口里按 Ctrl + C。下次打开终端后，只要做第 3 步。")],
