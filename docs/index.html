@@ -418,7 +418,6 @@
   .sw-foot { margin-top:auto; display:flex; align-items:center; gap:18px; flex-wrap:wrap; font-size:15px; }
   .app-line { margin:14px 0 0; font-size:15px; color:var(--muted); } .app-line strong { color:var(--ink); }
   #fl-app { margin:0 0 18px; }
-  .repo-in { width:100%; max-width:520px; box-sizing:border-box; border-radius:12px; border:1px solid var(--line); background:#fff; padding:12px 14px; font:inherit; }
   @media (max-width:734px) { .sw-grid { grid-template-columns:1fr; } .sw { padding:22px 18px; } }
 </style>
 </head>
@@ -479,7 +478,7 @@
   <div id="page-software" class="hidden">
   <section class="card" id="software-card">
     <h2><span class="step">1</span><span class="en">Choose the software</span><span class="zh">选择运行模型的软件</span></h2>
-    <p class="sub"><span class="en">A model is only a file. You need software to run it. All four are free. Page 4 then shows you how to set the context length in the one you choose.</span><span class="zh">模型只是一个文件，要用软件才能运行。这四个都可以免费用。选好以后，第 4 页会教你在这个软件里设置上下文长度。</span></p>
+    <p class="sub"><span class="en">A model is only a file. You need software to run it. All four are free. Page 4 then shows you how to set up your model in the one you choose.</span><span class="zh">模型只是一个文件，要用软件才能运行。这四个都可以免费用。选好以后，第 4 页会教你在这个软件里完成设置。</span></p>
     <div class="sw-grid" id="sw-grid">
       <article class="sw" data-sw="lmstudio">
         <div class="sw-kind"><span class="en">Has a window interface</span><span class="zh">有窗口界面</span></div>
@@ -520,9 +519,9 @@
       <article class="sw" data-sw="mlxlm">
         <div class="sw-kind"><span class="en">Uses the engine directly · Mac only</span><span class="zh">直接使用引擎 · 仅限 Mac</span></div>
         <h3>mlx-lm</h3>
-        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">Mac users who know some Python.</span><span class="zh">会用 Python 的 Mac 用户。</span></p>
+        <p class="sw-who"><strong><span class="en">Best for: </span><span class="zh">适合：</span></strong><span class="en">Mac users happy to use Terminal.</span><span class="zh">愿意用“终端”的 Mac 用户。</span></p>
         <dl>
-          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en">Install it with pip, then chat in Terminal.</span><span class="zh">用 pip 安装，再在“终端”里聊天。</span></dd>
+          <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en">Install it with one command, then chat in Terminal. No context length to set.</span><span class="zh">用一条命令安装，再在“终端”里聊天。不用设置上下文长度。</span></dd>
           <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Uses Apple's MLX directly. In <a href="https://computingforgeeks.com/ollama-lm-studio-mlx-mac/" target="_blank" rel="noopener">one published test</a> it used about 3 GB less memory than Ollama for the same input (the model files were different).</span><span class="zh">直接使用苹果的 MLX。在<a href="https://computingforgeeks.com/ollama-lm-studio-mlx-mac/" target="_blank" rel="noopener">一次公开测试</a>里，同样的输入比 Ollama 少用约 3 GB 内存（模型文件不同）。</span></dd>
           <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">No window interface, and only for Macs with an Apple chip.</span><span class="zh">没有窗口界面，只适合 Apple 芯片的 Mac。</span></dd>
         </dl>
@@ -762,7 +761,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。没有独立显卡的电脑按普通内存减去留给 Windows 的 5 或 6 GB 计算。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2027-01-01c"></script>
-<script src="app.js?v=2027-01-01c"></script>
+<script src="calc.js?v=2027-01-01d"></script>
+<script src="app.js?v=2027-01-01d"></script>
 </body>
 </html>

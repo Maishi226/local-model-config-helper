@@ -62,7 +62,7 @@ statement and a contact address.
 3. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on its GPU with at least 4K tokens of
    context, ordered by **our score** for this computer (benchmark quality first, speed
-   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too. Each row shows the
+   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too (mlx-lm: the 114 that have a 4-bit MLX version it supports). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 4 with that model.
 
@@ -77,9 +77,9 @@ statement and a contact address.
    no context length is needed (long inputs still cost memory and time, which the page says), and the page
    gives the command (download only) straight away (see [METHODOLOGY.md](METHODOLOGY.md#limitations)).
    With **LM Studio**, **llama.cpp** or **mlx-lm**, the page shows how to set the recommended length there: the Context
-   Length setting of the model in LM Studio, one `llama-server` command with `-c`, or an `mlx_lm.chat` command with
-   `--max-kv-size` (you paste the name of the MLX model). The memory formula has only been checked with Ollama; for mlx-lm
-   no memory is predicted.
+   Length setting of the model in LM Studio, one `llama-server` command with `-c`, or the
+   commands to install mlx-lm and chat with the 4-bit MLX version of the model. With mlx-lm there is no context length to
+   set, as for Ollama's MLX builds, and no memory is predicted. The memory formula has only been checked with Ollama.
 5. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
    memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
    computer; for MLX models, our measurements. Technical explanations are folded and open on click.

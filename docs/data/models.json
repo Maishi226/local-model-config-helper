@@ -26,6 +26,10 @@
     "bartowski/c4ai-command-r-v01-GGUF",
     "mradermacher/c4ai-command-r-v01-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/c4ai-command-r-08-2024-4bit",
+    "gb": 18.167
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -66,6 +70,10 @@
     "bartowski/c4ai-command-r-plus-08-2024-GGUF",
     "mradermacher/c4ai-command-r-plus-08-2024-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/c4ai-command-r-plus-08-2024-4bit",
+    "gb": 58.396
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -106,6 +114,10 @@
     "unsloth/c4ai-command-a-03-2025-GGUF",
     "mradermacher/c4ai-command-a-03-2025-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/c4ai-command-a-03-2025-4bit",
+    "gb": 62.471
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -147,6 +159,10 @@
     "bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF",
     "mradermacher/DeepSeek-R1-Distill-Qwen-1.5B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-1.5B-4bit",
+    "gb": 1.0
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -187,6 +203,10 @@
    "gguf_sources": [
     "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
+    "gb": 4.284
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -228,6 +248,10 @@
     "unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF",
     "mradermacher/DeepSeek-R1-0528-Qwen3-8B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-0528-Qwen3-8B-4bit",
+    "gb": 4.608
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -270,6 +294,10 @@
     "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
     "mradermacher/DeepSeek-R1-Distill-Qwen-14B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-14B-4bit",
+    "gb": 8.309
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -315,6 +343,10 @@
     "repo": "bartowski/DeepSeek-Coder-V2-Lite-Instruct-GGUF",
     "quant": "IQ4_XS"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-Coder-V2-Lite-Instruct-4bit",
+    "gb": 8.84
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -356,6 +388,10 @@
     "bartowski/DeepSeek-R1-Distill-Qwen-32B-GGUF",
     "mradermacher/DeepSeek-R1-Distill-Qwen-32B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit",
+    "gb": 18.431
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -398,6 +434,10 @@
     "bartowski/DeepSeek-R1-Distill-Llama-70B-GGUF",
     "mradermacher/DeepSeek-R1-Distill-Llama-70B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-Distill-Llama-70B-4bit",
+    "gb": 39.689
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -438,6 +478,10 @@
    "gguf_sources": [
     "unsloth/DeepSeek-R1-0528-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-R1-0528-4bit",
+    "gb": 377.607
+   },
    "ctx": {
     "source": "llmfit_fixed",
     "kv_layout": {
@@ -477,6 +521,10 @@
    "gguf_sources": [
     "unsloth/DeepSeek-V3-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/DeepSeek-V3-4bit",
+    "gb": 377.607
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -516,6 +564,10 @@
    "gguf_sources": [
     "mradermacher/EXAONE-Deep-7.8B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/EXAONE-Deep-7.8B-4bit",
+    "gb": 4.398
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -553,6 +605,10 @@
    "context_length": 32768,
    "ollama_name": "exaone-deep:32b",
    "gguf_sources": [],
+   "mlx_pick": {
+    "repo": "mlx-community/EXAONE-Deep-32B-4bit",
+    "gb": 18.003
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -597,6 +653,10 @@
     "repo": "bartowski/Falcon3-1B-Instruct-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Falcon3-1B-Instruct-4bit",
+    "gb": 0.939
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -637,6 +697,10 @@
     "bartowski/Falcon3-3B-Instruct-GGUF",
     "mradermacher/Falcon3-3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Falcon3-3B-Instruct-4bit",
+    "gb": 1.816
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -720,6 +784,10 @@
     "bartowski/Falcon3-7B-Instruct-GGUF",
     "mradermacher/Falcon3-7B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Falcon3-7B-Instruct-4bit",
+    "gb": 4.194
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -839,6 +907,10 @@
     "repo": "ggml-org/gemma-3-270m-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3-270m-it-4bit",
+    "gb": 0.151
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -880,6 +952,10 @@
     "ggml-org/gemma-3-1b-it-GGUF",
     "mradermacher/gemma-3-1b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3-1b-it-4bit",
+    "gb": 0.733
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -920,6 +996,10 @@
     "bartowski/gemma-2-2b-it-GGUF",
     "mradermacher/gemma-2-2b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-2-2b-it-4bit",
+    "gb": 1.471
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -961,6 +1041,10 @@
     "ggml-org/gemma-3-4b-it-GGUF",
     "mradermacher/gemma-3-4b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3-4b-it-4bit",
+    "gb": 3.401
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1043,6 +1127,10 @@
     "ggml-org/gemma-4-E2B-it-GGUF",
     "mradermacher/gemma-4-E2B-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-4-e2b-it-4bit",
+    "gb": 3.551
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1086,6 +1174,10 @@
    "gguf_pick": {
     "repo": "ggml-org/gemma-3n-E2B-it-GGUF",
     "quant": "Q8_0"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3n-E2B-it-4bit",
+    "gb": 4.463
    },
    "ctx": {
     "source": "llmfit",
@@ -1169,6 +1261,10 @@
     "ggml-org/gemma-4-E4B-it-GGUF",
     "mradermacher/gemma-4-E4B-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-4-e4b-it-4bit",
+    "gb": 5.147
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1212,6 +1308,10 @@
    "gguf_pick": {
     "repo": "bartowski/gemma-2-9b-it-GGUF",
     "quant": "Q4_K_S"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-2-9b-it-4bit",
+    "gb": 5.199
    },
    "ctx": {
     "source": "llmfit",
@@ -1395,6 +1495,10 @@
     "ggml-org/gemma-4-12b-it-GGUF",
     "mradermacher/gemma-4-12b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-4-12B-it-4bit",
+    "gb": 6.741
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1436,6 +1540,10 @@
     "ggml-org/gemma-3-12b-it-GGUF",
     "mradermacher/gemma-3-12b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3-12b-it-4bit",
+    "gb": 8.029
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1518,6 +1626,10 @@
     "ggml-org/gemma-4-26B-A4B-it-GGUF",
     "mradermacher/gemma-4-26B-A4B-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-4-26b-a4b-it-4bit",
+    "gb": 15.341
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1558,6 +1670,10 @@
     "bartowski/gemma-2-27b-it-GGUF",
     "mradermacher/gemma-2-27b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-2-27b-it-4bit",
+    "gb": 16.758
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1599,6 +1715,10 @@
     "ggml-org/gemma-3-27b-it-GGUF",
     "mradermacher/gemma-3-27b-it-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-3-27b-it-4bit",
+    "gb": 16.834
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -1684,6 +1804,10 @@
    "gguf_pick": {
     "repo": "unsloth/gemma-4-31B-it-GGUF",
     "quant": "Q4_K_M"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/gemma-4-31b-it-4bit",
+    "gb": 18.412
    },
    "ctx": {
     "source": "manual",
@@ -1774,6 +1898,10 @@
     "repo": "ggml-org/gpt-oss-20b-GGUF",
     "quant": "MXFP4"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/gpt-oss-20b-OptiQ-4bit",
+    "gb": 11.624
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1818,6 +1946,10 @@
     "repo": "ggml-org/gpt-oss-120b-GGUF",
     "quant": "MXFP4"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/gpt-oss-120b-4bit",
+    "gb": 65.775
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1855,6 +1987,10 @@
    "context_length": 1048576,
    "ollama_name": "granite4:350m-h",
    "gguf_sources": [],
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-h-350m-4bit",
+    "gb": 0.192
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1897,6 +2033,10 @@
    "gguf_pick": {
     "repo": "unsloth/granite-4.0-350m-GGUF",
     "quant": "BF16"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-350m-4bit",
+    "gb": 0.198
    },
    "ctx": {
     "source": "manual",
@@ -1941,6 +2081,10 @@
     "repo": "unsloth/granite-4.0-h-1b-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-h-1b-4bit",
+    "gb": 0.823
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -1984,6 +2128,10 @@
     "repo": "unsloth/granite-4.0-1b-GGUF",
     "quant": "BF16"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-1b-4bit",
+    "gb": 0.918
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2024,6 +2172,10 @@
     "unsloth/granite-4.0-h-micro-GGUF",
     "mradermacher/granite-4.0-h-micro-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-h-micro-4bit",
+    "gb": 1.797
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2104,6 +2256,10 @@
     "bartowski/granite-4.2-3b-GGUF",
     "mradermacher/granite-4.2-3b-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "lmstudio-community/granite-4.2-3b-MLX-4bit",
+    "gb": 2.059
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2144,6 +2300,10 @@
     "unsloth/granite-4.0-h-tiny-GGUF",
     "mradermacher/granite-4.0-h-tiny-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-h-tiny-4bit",
+    "gb": 3.907
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2184,6 +2344,10 @@
     "bartowski/granite-4.2-8b-GGUF",
     "mradermacher/granite-4.2-8b-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "lmstudio-community/granite-4.2-8b-MLX-4bit",
+    "gb": 4.946
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2224,6 +2388,10 @@
     "bartowski/granite-4.2-30b-GGUF",
     "mradermacher/granite-4.2-30b-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "lmstudio-community/granite-4.2-30b-MLX-4bit",
+    "gb": 16.469
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2264,6 +2432,10 @@
     "unsloth/granite-4.0-h-small-GGUF",
     "mradermacher/granite-4.0-h-small-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/granite-4.0-h-small-4bit",
+    "gb": 18.126
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2304,6 +2476,10 @@
     "unsloth/LFM2.5-1.2B-Thinking-GGUF",
     "mradermacher/LFM2.5-1.2B-Thinking-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/LFM2.5-1.2B-Thinking-4bit",
+    "gb": 0.659
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2343,6 +2519,10 @@
    "gguf_sources": [
     "mradermacher/LFM2-24B-A2B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/LFM2-24B-A2B-4bit",
+    "gb": 13.415
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2388,6 +2568,10 @@
     "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-3.2-1B-Instruct-4bit",
+    "gb": 0.695
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2429,6 +2613,10 @@
     "bartowski/Llama-3.2-3B-Instruct-GGUF",
     "mradermacher/Llama-3.2-3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-3.2-3B-Instruct-4bit",
+    "gb": 1.807
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2507,6 +2695,10 @@
    "gguf_sources": [
     "unsloth/Llama-3.1-8B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-3.1-8B-Instruct-4bit",
+    "gb": 4.517
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2547,6 +2739,10 @@
     "bartowski/Meta-Llama-3-8B-Instruct-GGUF",
     "mradermacher/Meta-Llama-3-8B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Meta-Llama-3-8B-Instruct-4bit",
+    "gb": 5.273
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2621,6 +2817,10 @@
    "context_length": 131072,
    "ollama_name": "llama3.1:70b",
    "gguf_sources": [],
+   "mlx_pick": {
+    "repo": "mlx-community/Meta-Llama-3.1-70B-Instruct-4bit",
+    "gb": 39.689
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2662,6 +2862,10 @@
     "bartowski/Llama-3.3-70B-Instruct-GGUF",
     "mradermacher/Llama-3.3-70B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-3.3-70B-Instruct-4bit",
+    "gb": 39.689
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2707,6 +2911,10 @@
     "repo": "unsloth/Llama-4-Scout-17B-16E-Instruct-GGUF",
     "quant": "Q4_K_M"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-4-Scout-17B-16E-Instruct-4bit",
+    "gb": 61.115
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2747,6 +2955,10 @@
     "unsloth/Llama-4-Maverick-17B-128E-Instruct-GGUF",
     "mradermacher/Llama-4-Maverick-17B-128E-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-4-Maverick-17B-128E-Instruct-4bit",
+    "gb": 225.895
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -2826,6 +3038,10 @@
     "bartowski/mistral-7b-instruct-v0.3-GGUF",
     "mradermacher/mistral-7b-instruct-v0.3-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mistral-7B-Instruct-v0.3-4bit",
+    "gb": 4.077
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2867,6 +3083,10 @@
     "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
     "mradermacher/Mistral-Nemo-Instruct-2407-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mistral-Nemo-Instruct-2407-4bit",
+    "gb": 6.89
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2906,6 +3126,10 @@
    "gguf_sources": [
     "unsloth/Devstral-Small-2505-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Devstral-Small-2505-4bit",
+    "gb": 13.26
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2947,6 +3171,10 @@
     "bartowski/Mistral-Small-24B-Instruct-2501-GGUF",
     "mradermacher/Mistral-Small-24B-Instruct-2501-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mistral-Small-24B-Instruct-2501-4bit",
+    "gb": 13.26
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -2987,6 +3215,10 @@
     "unsloth/Devstral-Small-2-24B-Instruct-2512-GGUF",
     "ggml-org/Devstral-Small-2-24B-Instruct-2512-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Devstral-Small-2-24B-Instruct-2512-4bit",
+    "gb": 15.103
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3028,6 +3260,10 @@
     "ggml-org/Mistral-Small-3.1-24B-Instruct-2503-GGUF",
     "mradermacher/Mistral-Small-3.1-24B-Instruct-2503-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mistral-Small-3.1-24B-Instruct-2503-4bit",
+    "gb": 14.087
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3068,6 +3304,10 @@
     "TheBloke/Mixtral-8x7B-Instruct-v0.1-GGUF",
     "mradermacher/Mixtral-8x7B-Instruct-v0.1-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mixtral-8x7B-Instruct-v0.1-4bit",
+    "gb": 26.271
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3145,6 +3385,10 @@
     "unsloth/Mistral-Medium-3.5-128B-GGUF",
     "mradermacher/Mistral-Medium-3.5-128B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Mistral-Medium-3.5-128B-4bit",
+    "gb": 78.002
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3182,6 +3426,10 @@
    "context_length": 65536,
    "ollama_name": "mixtral:8x22b",
    "gguf_sources": [],
+   "mlx_pick": {
+    "repo": "mlx-community/Mixtral-8x22B-Instruct-v0.1-4bit",
+    "gb": 79.106
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3221,6 +3469,10 @@
    "gguf_sources": [
     "bartowski/Llama-3.1-Nemotron-70B-Instruct-HF-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Llama-3.1-Nemotron-70B-Instruct-HF-4bit",
+    "gb": 39.689
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3262,6 +3514,10 @@
     "bartowski/OLMo-2-1124-7B-Instruct-GGUF",
     "mradermacher/OLMo-2-1124-7B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/OLMo-2-1124-7B-Instruct-4bit",
+    "gb": 4.106
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3301,6 +3557,10 @@
    "gguf_sources": [
     "bartowski/OLMo-2-1124-13B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/OLMo-2-1124-13B-Instruct-4bit",
+    "gb": 7.717
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3384,6 +3644,10 @@
     "bartowski/Phi-3.5-mini-instruct-GGUF",
     "mradermacher/Phi-3.5-mini-instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-3.5-mini-instruct-4bit",
+    "gb": 2.15
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3427,6 +3691,10 @@
     "bartowski/Phi-3-mini-4k-instruct-GGUF",
     "mradermacher/Phi-3-mini-4k-instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-3-mini-128k-instruct-4bit",
+    "gb": 2.15
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3466,6 +3734,10 @@
    "gguf_sources": [
     "unsloth/Phi-4-mini-instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-4-mini-instruct-4bit",
+    "gb": 2.158
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3509,6 +3781,10 @@
    "gguf_pick": {
     "repo": "unsloth/Phi-4-mini-reasoning-GGUF",
     "quant": "Q6_K"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-4-mini-reasoning-4bit",
+    "gb": 2.158
    },
    "ctx": {
     "source": "llmfit",
@@ -3630,6 +3906,10 @@
    "context_length": 131072,
    "ollama_name": "phi3:14b",
    "gguf_sources": [],
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-3-medium-128k-instruct-4bit",
+    "gb": 7.853
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3674,6 +3954,10 @@
     "repo": "unsloth/Phi-4-reasoning-GGUF",
     "quant": "Q5_K_M"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Phi-4-reasoning-4bit",
+    "gb": 8.247
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3715,6 +3999,10 @@
     "bartowski/phi-4-GGUF",
     "mradermacher/phi-4-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/phi-4-4bit",
+    "gb": 8.247
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3756,6 +4044,10 @@
     "bartowski/Qwen2.5-Coder-0.5B-Instruct-GGUF",
     "mradermacher/Qwen2.5-Coder-0.5B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "gb": 0.278
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3796,6 +4088,10 @@
     "bartowski/Qwen2.5-0.5B-Instruct-GGUF",
     "mradermacher/Qwen2.5-0.5B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+    "gb": 0.278
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -3840,6 +4136,10 @@
    "gguf_pick": {
     "repo": "unsloth/Qwen3-0.6B-GGUF",
     "quant": "Q6_K"
+   },
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-0.6B-4bit",
+    "gb": 0.335
    },
    "ctx": {
     "source": "llmfit",
@@ -3927,6 +4227,10 @@
     "repo": "unsloth/Qwen3.5-0.8B-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-0.8B-4bit",
+    "gb": 0.625
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -3966,6 +4270,10 @@
    "gguf_sources": [
     "mradermacher/Qwen2-1.5B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2-1.5B-Instruct-4bit",
+    "gb": 0.869
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4007,6 +4315,10 @@
     "bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF",
     "mradermacher/Qwen2.5-Coder-1.5B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "gb": 0.869
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4047,6 +4359,10 @@
     "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
     "mradermacher/Qwen2.5-1.5B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+    "gb": 0.869
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4092,6 +4408,10 @@
     "repo": "unsloth/Qwen3-1.7B-GGUF",
     "quant": "Q6_K"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-1.7B-4bit",
+    "gb": 0.968
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4133,6 +4453,10 @@
     "ggml-org/Qwen3-VL-2B-Instruct-GGUF",
     "mradermacher/Qwen3-VL-2B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "gb": 1.782
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4217,6 +4541,10 @@
     "repo": "unsloth/Qwen3.5-2B-GGUF",
     "quant": "Q8_0"
    },
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-2B-4bit",
+    "gb": 1.722
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4257,6 +4585,10 @@
     "bartowski/Qwen2.5-3B-Instruct-GGUF",
     "mradermacher/Qwen2.5-3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-3B-Instruct-4bit",
+    "gb": 1.736
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4298,6 +4630,10 @@
     "ggml-org/Qwen2.5-VL-3B-Instruct-GGUF",
     "mradermacher/Qwen2.5-VL-3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-VL-3B-Instruct-4bit",
+    "gb": 3.074
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4338,6 +4674,10 @@
     "unsloth/Qwen3-4B-Instruct-2507-GGUF",
     "mradermacher/Qwen3-4B-Instruct-2507-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+    "gb": 2.263
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4378,6 +4718,10 @@
     "unsloth/Qwen3-VL-4B-Instruct-GGUF",
     "mradermacher/Qwen3-VL-4B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-VL-4B-Instruct-4bit",
+    "gb": 3.094
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4548,6 +4892,10 @@
     "unsloth/Qwen3.5-4B-GGUF",
     "mradermacher/Qwen3.5-4B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-4B-4bit",
+    "gb": 3.034
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4588,6 +4936,10 @@
     "bartowski/Qwen2.5-7B-Instruct-GGUF",
     "mradermacher/Qwen2.5-7B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-7B-Instruct-4bit",
+    "gb": 4.284
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4629,6 +4981,10 @@
     "bartowski/Qwen2.5-Coder-7B-Instruct-GGUF",
     "mradermacher/Qwen2.5-Coder-7B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+    "gb": 4.284
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4670,6 +5026,10 @@
     "ggml-org/Qwen3-8B-GGUF",
     "mradermacher/Qwen3-8B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-8B-4bit",
+    "gb": 4.608
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4711,6 +5071,10 @@
     "ggml-org/Qwen2.5-VL-7B-Instruct-GGUF",
     "mradermacher/Qwen2.5-VL-7B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-VL-7B-Instruct-4bit",
+    "gb": 5.638
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4751,6 +5115,10 @@
     "unsloth/Qwen3-VL-8B-Instruct-GGUF",
     "mradermacher/Qwen3-VL-8B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-VL-8B-Instruct-4bit",
+    "gb": 5.761
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4889,6 +5257,10 @@
     "unsloth/Qwen3.5-9B-GGUF",
     "mradermacher/Qwen3.5-9B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-9B-4bit",
+    "gb": 5.95
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -4929,6 +5301,10 @@
     "bartowski/Qwen2.5-14B-Instruct-GGUF",
     "mradermacher/Qwen2.5-14B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-14B-Instruct-4bit",
+    "gb": 8.309
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -4970,6 +5346,10 @@
     "bartowski/Qwen2.5-Coder-14B-Instruct-GGUF",
     "mradermacher/Qwen2.5-Coder-14B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-Coder-14B-Instruct-4bit",
+    "gb": 8.309
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5011,6 +5391,10 @@
     "ggml-org/Qwen3-14B-GGUF",
     "mradermacher/Qwen3-14B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-14B-4bit",
+    "gb": 8.308
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5091,6 +5475,10 @@
     "unsloth/Qwen3.5-27B-GGUF",
     "mradermacher/Qwen3.5-27B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-27B-4bit",
+    "gb": 16.055
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5175,6 +5563,10 @@
     "ggml-org/Qwen3.8-27B-GGUF",
     "mradermacher/Qwen3.8-27B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.8-27B-4bit",
+    "gb": 16.055
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5215,6 +5607,10 @@
     "unsloth/Qwen3-30B-A3B-Instruct-2507-GGUF",
     "mradermacher/Qwen3-30B-A3B-Instruct-2507-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-30B-A3B-Instruct-2507-4bit",
+    "gb": 17.181
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5255,6 +5651,10 @@
     "unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF",
     "mradermacher/Qwen3-Coder-30B-A3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-Coder-30B-A3B-Instruct-4bit",
+    "gb": 17.181
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5295,6 +5695,10 @@
     "unsloth/Qwen3-VL-30B-A3B-Instruct-GGUF",
     "mradermacher/Qwen3-VL-30B-A3B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-VL-30B-A3B-Instruct-4bit",
+    "gb": 18.252
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5335,6 +5739,10 @@
     "unsloth/QwQ-32B-GGUF",
     "mradermacher/QwQ-32B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/QwQ-32B-4bit",
+    "gb": 18.431
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5375,6 +5783,10 @@
     "bartowski/Qwen2.5-32B-Instruct-GGUF",
     "mradermacher/Qwen2.5-32B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-32B-Instruct-4bit",
+    "gb": 18.431
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5416,6 +5828,10 @@
     "bartowski/Qwen2.5-Coder-32B-Instruct-GGUF",
     "mradermacher/Qwen2.5-Coder-32B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-Coder-32B-Instruct-4bit",
+    "gb": 18.431
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5457,6 +5873,10 @@
     "ggml-org/Qwen3-32B-GGUF",
     "mradermacher/Qwen3-32B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-32B-4bit",
+    "gb": 18.43
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5497,6 +5917,10 @@
     "unsloth/Qwen3-VL-32B-Instruct-GGUF",
     "mradermacher/Qwen3-VL-32B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-VL-32B-Instruct-4bit",
+    "gb": 19.62
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5579,6 +6003,10 @@
     "ggml-org/Qwen3.5-35B-A3B-GGUF",
     "mradermacher/Qwen3.5-35B-A3B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-35B-A3B-4bit",
+    "gb": 20.392
+   },
    "ctx": {
     "source": "manual",
     "kv_layout": {
@@ -5697,6 +6125,10 @@
     "bartowski/Qwen2.5-72B-Instruct-GGUF",
     "mradermacher/Qwen2.5-72B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-72B-Instruct-4bit",
+    "gb": 40.901
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5738,6 +6170,10 @@
     "ggml-org/Qwen2.5-VL-72B-Instruct-GGUF",
     "mradermacher/Qwen2.5-VL-72B-Instruct-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen2.5-VL-72B-Instruct-4bit",
+    "gb": 42.31
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5778,6 +6214,10 @@
     "unsloth/Qwen3-Coder-Next-GGUF",
     "ggml-org/Qwen3-Coder-Next-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-Coder-Next-4bit",
+    "gb": 44.844
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5818,6 +6258,10 @@
     "unsloth/Qwen3.5-122B-A10B-GGUF",
     "mradermacher/Qwen3.5-122B-A10B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3.5-122B-A10B-4bit",
+    "gb": 69.594
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5858,6 +6302,10 @@
     "unsloth/Qwen3-235B-A22B-GGUF",
     "ggml-org/Qwen3-235B-A22B-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Qwen3-235B-A22B-4bit",
+    "gb": 132.242
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -5987,6 +6435,10 @@
    "gguf_sources": [
     "mradermacher/Yi-6B-Chat-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Yi-6B-Chat-4bit",
+    "gb": 3.41
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {
@@ -6027,6 +6479,10 @@
     "TheBloke/Yi-34B-Chat-GGUF",
     "mradermacher/Yi-34B-Chat-GGUF"
    ],
+   "mlx_pick": {
+    "repo": "mlx-community/Yi-34B-Chat-hf-4bit-mlx",
+    "gb": 20.005
+   },
    "ctx": {
     "source": "llmfit",
     "kv_layout": {

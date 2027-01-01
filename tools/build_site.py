@@ -9,6 +9,7 @@ Writes:
   docs/data/windows.json          every graphics card (NVIDIA and AMD, from data/windows_hardware/) and PCs without one (cpu_pcs.json),
                                   in the same format as macs.json
   docs/data/our_rankings_windows.json   our own ranking per card
+  docs/data/our_rankings_mlxlm.json     our own ranking per Mac for mlx-lm
 
 llmfit's scores (data/llmfit_rankings*.json) are not shown on the website since 2026-12-18; model_rank/compare.py uses them.
 
@@ -92,7 +93,7 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(DATA / "models.json", OUT / "models.json")
     (OUT / "macs.json").write_text(json.dumps(macs(), indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    for name in ("rankings.json", "rankings_windows.json"):
+    for name in ("rankings.json", "rankings_windows.json", "rankings_mlxlm.json"):
         ours = our_rankings(name)
         if ours:
             compact(f"our_{name}", ours)
