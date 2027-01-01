@@ -22,7 +22,16 @@
 
 ## 我们自己测出来的
 
-Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）和 llama.cpp。两者对上下文长度的处理不一样。在 Ollama 默认的 4,096 个 token 下，Gemma 4 12B 的 **MLX 版本**读完了最长 20,665 个 token 的输入，8 个问题全部答对（每个问 2 次）；**llama.cpp 版本**（Unsloth 的 GGUF 文件）遇到同样的输入全部报错，把 num_ctx 改成 32,768 后，8 个问题全部答对。所以网站只给 llama.cpp 模型推荐 num_ctx。在一台 16 GB 的 M4 Mac 上测试；数据和脚本见 [`experiments/`](experiments/README.zh-CN.md)。
+Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）和 llama.cpp。两者对上下文长度的处理不一样。在 Ollama 默认的 4,096 个 token 下，Gemma 4 12B 的 **MLX 版本**读完了最长 20,665 个 token 的输入，8 个问题全部答对（每个问 2 次）；**llama.cpp 版本**（Unsloth 的 GGUF 文件）遇到同样的输入全部报错，把 num_ctx 改成 32,768 后，8 个问题全部答对。所以用 Ollama 时，网站只给 llama.cpp 模型推荐 num_ctx。在一台 16 GB 的 M4 Mac 上测试；数据和脚本见 [`experiments/`](experiments/README.zh-CN.md)。
+
+**同一个 MLX 模型，在 Ollama 和 LM Studio 里的表现不一样。** 我们把 Qwen3.5 4B（MLX）的上下文长度设成 2,048，再发送更长的输入：
+
+| 软件 | 输入 | 结果 |
+|---|---|---|
+| Ollama | 约 3,900 token | 完整读完：设置不起作用 |
+| LM Studio | 约 3,200 token | 直接报错，拒绝输入；设成 8,192 后完整读完 |
+
+所以同样是 MLX 模型，网站在 LM Studio 里推荐上下文长度，在 Ollama 里不用设。两边都一样的是，这个设置不改变模型占用的内存。同一台 M4 Mac，4-bit 文件来源不同；LM Studio 每个设置只测了一次（[`experiments/lmstudio_mlx/`](experiments/lmstudio_mlx/)）。
 
 > **不要直接把 num_ctx 设成 128K。** 模型宣传的上下文长度，并不是它真正用得好的长度。NVIDIA 的[RULER 测试](https://github.com/NVIDIA/RULER)用合成任务（比如在长文本里找某个事实）测试模型，把得分仍高于 85.6%（Llama-2-7B 在 4K 时的得分）的最长长度叫作*有效长度*。在它的结果表里（2026-12-10 查看，最长测到 128K），44 个模型中6 个达到了宣传的长度，5 个因为宣传长度超过 128K、而在 128K 时仍然通过，所以无法判断，**33 个没达到**。例如**InternLM2.5 7B** 宣传 1M token，有效长度只有 **4K**；**Llama 3.1 8B** 宣传 128K，有效长度是 **32K**。（这两个模型是在 [RULER 论文](https://arxiv.org/abs/2404.06654)发表后加入结果表的。）合成任务不等于你的任务，但设得太大还会多占内存、让每次回答都变慢。num_ctx 设得刚好够你的任务用就好。
 
@@ -42,12 +51,12 @@ Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）�
 **第 3 页 · 找模型**
 
 2. **你的电脑**：先选 **Mac** 或 **Windows**（一开始都不选）。Mac 选芯片和内存大小；Windows 先选 NVIDIA 或 AMD，再选台式或笔记本、显卡型号和显存；或选“没有独立显卡”，再选 DDR4 或 DDR5 和内存大小。不确定的话，点链接会弹出窗口教你怎么查（Mac 看“关于本机”，Windows 看任务管理器）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
-3. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）；用 Ollama 以外的软件时，Mac 上也只列这 129 个（mlx-lm 只列其中 114 个有 4-bit MLX 版本、而且它支持的）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 4 页。
+3. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）；用 Ollama 以外的软件时，Mac 上也只列这 129 个（LM Studio 另外加 12 个 MLX 版本；mlx-lm 只列其中 114 个有 4-bit MLX 版本、而且它支持的）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 4 页。
 
 **第 4 页 · 设置上下文长度**（页面最上面显示你选的模型）
 
 4. **设置**，命令放在最前面。llama.cpp 模型：选一个任务类型，或填一次请求需要多少 token（输入 + 输出），就会得到推荐的上下文长度（Ollama 里叫 `num_ctx`），以及**一条命令**：粘贴到“终端”（Mac）或 PowerShell（Windows）里运行，它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个设好这个 num_ctx 的副本（例如 `qwen3:8b-16k`）。这条命令不会改 Ollama 本身的设置：如果推荐需要 q8_0 或 q4_0 KV 缓存，网页会提示，并给出手动步骤。MLX 模型什么都不用设：不需要设置上下文长度（但长输入仍然占内存、花时间，页面会提醒），页面直接给出命令（只下载模型）（见 [方法说明](METHODOLOGY.zh-CN.md#局限)）。
-   用 **LM Studio**、**llama.cpp** 或 **mlx-lm** 时，页面会教你在那个软件里设置推荐的长度：LM Studio 里模型的 Context Length 设置、一条带 `-c` 的 `llama-server` 命令，或安装 mlx-lm、并用模型的 4-bit MLX 版本聊天的命令。用 mlx-lm 时和 Ollama 的 MLX 版本一样，不用设置上下文长度，也不预测内存。内存公式只用 Ollama 核对过。
+   用 **LM Studio**、**llama.cpp** 或 **mlx-lm** 时，页面会教你在那个软件里设置推荐的长度：LM Studio 里模型的 Context Length 设置、一条带 `-c` 的 `llama-server` 命令，或安装 mlx-lm、并用模型的 4-bit MLX 版本聊天的命令。用 mlx-lm 时和 Ollama 的 MLX 版本一样，不用设置上下文长度，也不预测内存。LM Studio 的 MLX 版本则需要设置：输入超过设置的长度，它会拒绝。
 5. **更多信息**（想了解的人再看）：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及你的电脑放不放得下；MLX 模型则显示我们的实测数据。技术性的说明都折叠起来，点开才显示。
 
 ## Mac 和 Windows 有什么差别
@@ -69,7 +78,7 @@ Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）�
 - **没有独立显卡的电脑用处理器（CPU）运行模型，这部分也是估算的。** 内存按总内存减 6 GB（8 GB 的电脑减 5 GB）；速度按内存带宽的一半，依据是别人公开的测试（[`cpu_pcs.json`](data/windows_hardware/cpu_pcs.json)）。估计低于每秒 5 个 token 的模型不列出。没有把核显算进去。
 - **很多 AMD 显卡不在 Ollama 的 Windows 名单里**（2026-12-17 查看：只有台式的 RX 7600、7600 XT、7700 XT、7800 XT、7900 GRE、7900 XT、7900 XTX 在）。其他的应该可以通过 Vulkan 使用；页面上会写明是哪些卡。
 - **只对 llama.cpp（GGUF）模型预测内存。** MLX 模型显示我们自己的实测数据（一台 16 GB 的 M4），有数据的才显示；超过约 8K token 后，MLX 的内存就不再符合公式。
-- **公式只在两个 llama.cpp 模型上核对过**，对比的是 Ollama 报告的大小，每个设置只测了一次。
+- **公式只在两个 llama.cpp 模型上核对过**，对比的是 Ollama 报告的大小，每个设置只测了一次。其中一个也在 LM Studio 里核对过（Llama 3.2 3B，从 4K 到 16K token 多了 1.32 GiB，公式算的是 1.31）。在 llama.cpp 本身里没有核对过。
 - **我们的评分只是参考，不决定模型装不装得下。** 它为每种 Mac 和显卡预先算好（[`model_rank/`](model_rank/README.zh-CN.md)），用的是 whichllm 合并的公开榜单成绩；没有榜单成绩的模型不打分，而且还没用我们自己的实验验证过。
 - **只看内存，不看回答质量**：模型能放下 128K token，不代表在这个长度下还答得好。
 

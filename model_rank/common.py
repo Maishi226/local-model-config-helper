@@ -49,11 +49,11 @@ def sha256(path: Path) -> str:
 
 
 def models_sha256(path: Path) -> str:
-    """Hash of models.json without gguf_pick: where a file is downloaded from does not change any score."""
+    """Hash of models.json without the download choices: where a file comes from does not change any score."""
     data = json.loads(path.read_text(encoding="utf-8"))
     for m in data["models"]:
-        m.pop("gguf_pick", None)
-        m.pop("mlx_pick", None)
+        for field in ("gguf_pick", "mlx_pick", "lmstudio_mlx"):
+            m.pop(field, None)
     return hashlib.sha256(json.dumps(data, indent=1, ensure_ascii=False).encode("utf-8")).hexdigest()[:16]
 
 

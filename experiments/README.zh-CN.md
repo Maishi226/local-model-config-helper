@@ -23,6 +23,7 @@
 | `week4_window_memory/` | 2026-11-28 | 内存如何随窗口大小变化，以及在固定 16K 窗口下如何随输入长度变化？ | 同上，另加 hf.co Qwen3.5 9B GGUF | llama.cpp 和 MLX 内存行为的背景 |
 | `week4_runner_defaults_gemma4-12b/` | 2026-12-03/04 | 同一个模型（Gemma 4 12B）在三种运行器里用默认设置：Ollama MLX、Ollama GGUF、llama-server | Gemma 4 12B | 背景：不同运行器的默认 num_ctx 不同 |
 | `week4_ruler/` | 2026-12-02 | Gemma 4 12B（Unsloth Q4_K_M）的 RULER 测试，2K 到 16K | Gemma 4 12B | 仅作背景 |
+| `lmstudio_mlx/` | 2027-01-01 | LM Studio 的上下文长度设置对 MLX 模型有没有用？KV 公式对它的 GGUF 模型准不准？ | Qwen3.5 4B（MLX）、Llama 3.2 3B（GGUF），每个设置一次 | 网站给 LM Studio 的 MLX 模型推荐上下文长度。“0 of 3 codes”不是答错：模型到脚本的 2,500 token 上限时还在思考 |
 
 ## 主要发现：llama.cpp 和 MLX 处理 num_ctx 的方式不同
 

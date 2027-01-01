@@ -31,8 +31,19 @@ Ollama runs a model in one of two ways, MLX (Apple's engine, on Macs only) or ll
 length differently. With Ollama's default context length of 4,096 tokens, the **MLX build** of Gemma 4 12B read inputs
 of up to 20,665 tokens and answered all 8 questions correctly (2 runs each). The **llama.cpp build** (a GGUF file from
 Unsloth) rejected every one of the same inputs with an error, and answered all 8 correctly once num_ctx was raised to
-32,768. This is why the website gives a num_ctx only for llama.cpp models. Measured on one M4 Mac with 16 GB; data and
+32,768. This is why, for Ollama, the website gives a num_ctx only for llama.cpp models. Measured on one M4 Mac with 16 GB; data and
 scripts in [`experiments/`](experiments/README.md#main-finding-llamacpp-and-mlx-handle-num_ctx-differently).
+
+**The same MLX model behaves differently in Ollama and LM Studio.** We set the context length of Qwen3.5 4B (MLX) to 2,048 and sent a longer input:
+
+| Software | Input | Result |
+|---|---|---|
+| Ollama | about 3,900 tokens | Read whole: the setting is ignored |
+| LM Studio | about 3,200 tokens | Refused with an error; read whole with 8,192 |
+
+So the website gives a context length for MLX models in LM Studio, but not in Ollama. In both, the setting did not change
+the memory the model used. Same M4 Mac, 4-bit files from different sources; LM Studio was measured once per setting
+([`experiments/lmstudio_mlx/`](experiments/lmstudio_mlx/)).
 
 > **Don't just set num_ctx to 128K.** A model's advertised context length is not what it can really
 > use. NVIDIA's [RULER benchmark](https://github.com/NVIDIA/RULER) tests models with synthetic tasks
@@ -72,7 +83,7 @@ statement and a contact address.
 3. **Models that fit your computer**: models from major publishers (Qwen, Llama, Gemma, DeepSeek, Mistral,
    Phi, gpt-oss, Granite and others) that fit fully on its GPU with at least 4K tokens of
    context, ordered by **our score** for this computer (benchmark quality first, speed
-   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too (mlx-lm: the 114 that have a 4-bit MLX version it supports). Each row shows the
+   only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too (LM Studio: plus 12 MLX versions; mlx-lm: the 114 that have a 4-bit MLX version it supports). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
    website never downloads models itself. Click **Select** on a row to go to page 4 with that model.
 
@@ -89,7 +100,8 @@ statement and a contact address.
    With **LM Studio**, **llama.cpp** or **mlx-lm**, the page shows how to set the recommended length there: the Context
    Length setting of the model in LM Studio, one `llama-server` command with `-c`, or the
    commands to install mlx-lm and chat with the 4-bit MLX version of the model. With mlx-lm there is no context length to
-   set, as for Ollama's MLX builds, and no memory is predicted. The memory formula has only been checked with Ollama.
+   set, as for Ollama's MLX builds, and no memory is predicted. LM Studio's MLX
+   versions do need one: it refuses longer input.
 5. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
    memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
    computer; for MLX models, our measurements. Technical explanations are folded and open on click.
@@ -124,7 +136,8 @@ worked out from the bandwidth; we have not tested a Windows PC.
   measurements (one M4, 16 GB) where we have them; above about 8K tokens MLX memory did not follow the
   formula.
 - **The formula was checked on two llama.cpp models only**, against the size Ollama reports, one run
-  each.
+  each. In LM Studio one of them was checked too (Llama 3.2 3B, 4K and 16K tokens: 1.32 GiB more, the formula says 1.31). It was not
+  checked in llama.cpp itself.
 - **Our score is only a guide, and it does not decide fit.** It is computed in advance for every Mac and graphics card
   ([`model_rank/`](model_rank/), uses public benchmark results merged by whichllm); models without a
   benchmark result are not scored, and it is not yet checked against our own tests.

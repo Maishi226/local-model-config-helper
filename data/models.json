@@ -1111,7 +1111,11 @@
     "native_context": 131072,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 7.5
+   "download_gb": 7.5,
+   "lmstudio_mlx": {
+    "search": "Gemma 4 E2B",
+    "gb": 4.34
+   }
   },
   {
    "name": "google/gemma-4-E2B-it",
@@ -1245,7 +1249,11 @@
     "native_context": 131072,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 9.5
+   "download_gb": 9.5,
+   "lmstudio_mlx": {
+    "search": "Gemma 4 E4B",
+    "gb": 6.829
+   }
   },
   {
    "name": "google/gemma-4-E4B-it",
@@ -1474,7 +1482,11 @@
      ]
     }
    },
-   "download_gb": 7.7
+   "download_gb": 7.7,
+   "lmstudio_mlx": {
+    "search": "Gemma 4 12B",
+    "gb": 6.741
+   }
   },
   {
    "name": "google/gemma-4-12B-it",
@@ -1610,7 +1622,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 16.1
+   "download_gb": 16.1,
+   "lmstudio_mlx": {
+    "search": "Gemma 4 26B A4B",
+    "gb": 15.609
+   }
   },
   {
    "name": "google/gemma-4-26B-A4B-it",
@@ -1785,7 +1801,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 19.4
+   "download_gb": 19.4,
+   "lmstudio_mlx": {
+    "search": "Gemma 4 31B",
+    "gb": 18.412
+   }
   },
   {
    "name": "google/gemma-4-31B-it",
@@ -4207,7 +4227,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 1.2
+   "download_gb": 1.2,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 0.8B",
+    "gb": 0.625
+   }
   },
   {
    "name": "Qwen/Qwen3.5-0.8B",
@@ -4522,7 +4546,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 3.1
+   "download_gb": 3.1,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 2B",
+    "gb": 1.722
+   }
   },
   {
    "name": "Qwen/Qwen3.5-2B",
@@ -4877,7 +4905,11 @@
      ]
     }
    },
-   "download_gb": 4.0
+   "download_gb": 4.0,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 4B",
+    "gb": 3.061
+   }
   },
   {
    "name": "Qwen/Qwen3.5-4B",
@@ -5242,7 +5274,11 @@
      ]
     }
    },
-   "download_gb": 7.6
+   "download_gb": 7.6,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 9B",
+    "gb": 5.95
+   }
   },
   {
    "name": "Qwen/Qwen3.5-9B",
@@ -5460,7 +5496,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 19.8
+   "download_gb": 19.8,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 27B",
+    "gb": 16.055
+   }
   },
   {
    "name": "Qwen/Qwen3.5-27B",
@@ -5546,7 +5586,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 19.4
+   "download_gb": 19.4,
+   "lmstudio_mlx": {
+    "search": "Qwen3.8 27B",
+    "gb": 16.055
+   }
   },
   {
    "name": "Qwen/Qwen3.8-27B",
@@ -5987,7 +6031,11 @@
     "native_context": 262144,
     "kv_source": "MLX config.json via Ollama registry (ollama_registry.py), 2026-12-09"
    },
-   "download_gb": 21.9
+   "download_gb": 21.9,
+   "lmstudio_mlx": {
+    "search": "Qwen3.5 35B A3B",
+    "gb": 20.392
+   }
   },
   {
    "name": "Qwen/Qwen3.5-35B-A3B",
