@@ -1,7 +1,7 @@
-"""Check the Hugging Face GGUF downloads that page 4 gives for LM Studio and llama.cpp.
+"""Check the Hugging Face GGUF downloads that the "Set the context length" page gives for LM Studio and llama.cpp.
 
-For every model that page 4 gives a repository name for, this asks Hugging Face whether the repository exists, whether
-it can be downloaded without an account, and which GGUF files it holds. It compares the version page 4
+For every model that the "Set the context length" page gives a repository name for, this asks Hugging Face whether the repository exists, whether
+it can be downloaded without an account, and which GGUF files it holds. It compares the version the "Set the context length" page
 names (gguf_pick in data/models.json, otherwise Q4_K_M) with the size our memory formula uses. It only reads file lists: no model is
 downloaded.
 
@@ -22,7 +22,7 @@ TOLERANCE = 0.10                        # a default file more than 10% larger ma
 
 
 def repos_of(model):
-    """The repository page 4 gives first, then the others in our list (same rule as ggufRepo in docs/app.js)."""
+    """The repository the "Set the context length" page gives first, then the others in our list (same rule as ggufRepo in docs/app.js)."""
     if model["ollama_name"] in WRONG_GGUF:
         return []
     repos = list(model.get("gguf_sources") or [])

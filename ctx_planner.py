@@ -1,7 +1,7 @@
 """Memory formulas of Local Model Config Helper (Python reference).
 
 The website computes the same things in docs/calc.js; the Python version of the website's logic is
-fit_list (page 3) and plan (page 4) at the end of this file, and tools/check_calc.py checks that both
+fit_list (the "Find a model" page) and plan (the "Set the context length" page) at the end of this file, and tools/check_calc.py checks that both
 give exactly the same results. The layout readers (layout_from_gguf / layout_from_config) are used by the scripts in
 experiments/models_json_build/ to fill the KV layouts in data/models.json.
 
@@ -190,7 +190,7 @@ def layout_from_entry(m):
 
 
 def fit_list(models, usable, scores):
-    """Page 3: (Ollama name, longest context on the GPU) of the models that fit, in the website's order."""
+    """The "Find a model" page: (Ollama name, longest context on the GPU) of the models that fit, in the website's order."""
     bpe = dict(KV_TYPES)["f16"]
     fits = []
     for m in models:
@@ -216,7 +216,7 @@ def fit_list(models, usable, scores):
 
 
 def plan(m, usable, need):
-    """Page 4: capacity per KV cache type, the memory table and the num_ctx recommendation."""
+    """The "Set the context length" page: capacity per KV cache type, the memory table and the num_ctx recommendation."""
     c = m["ctx"]
     layout = layout_from_entry(m)
     if (c.get("runner") or "llamacpp") == "mlx":

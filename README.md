@@ -65,15 +65,15 @@ the memory the model used. Same M4 Mac, 4-bit files from different sources; LM S
 
 ## The four pages
 
-**Page 1 · Why a local model?** What a local model is good for and what to expect, how the website works, the privacy
+**Why a local model?** What a local model is good for and what to expect, how the website works, the privacy
 statement and a contact address.
 
-**Page 2 · Choose software**
+**Choose software**
 
 1. **The software that runs the model**: LM Studio (recommended for beginners), Ollama, llama.cpp or mlx-lm (Macs only),
-   with who each one suits. The choice decides which steps page 4 shows; without a choice, the website uses Ollama.
+   with who each one suits. The choice decides which steps the "Set the context length" page shows; without a choice, the website uses Ollama.
 
-**Page 3 · Find a model**
+**Find a model**
 
 2. **Your computer**: choose **Mac** or **Windows** (nothing is chosen at first). Mac: the chip and the memory size.
    Windows: NVIDIA or AMD, desktop or laptop, then the card, then its memory (VRAM); or "No graphics card of its own", then DDR4 or DDR5 and the memory size. Not sure? A pop-up shows how to find
@@ -85,9 +85,9 @@ statement and a contact address.
    context, ordered by **our score** for this computer (benchmark quality first, speed
    only counts when a model is too slow; see [`model_rank/`](model_rank/)). On Windows only the 129 llama.cpp entries are listed (MLX runs on Macs only); with software other than Ollama, the same 129 entries are listed on a Mac too (LM Studio: plus 12 MLX versions; mlx-lm: the 114 that have a 4-bit MLX version it supports). Each row shows the
    exact download size and the longest context that fits. **You decide what to download**; the
-   website never downloads models itself. Click **Select** on a row to go to page 4 with that model.
+   website never downloads models itself. Click **Select** on a row to go to the "Set the context length" page with that model.
 
-**Page 4 · Set the context length** (the chosen model is shown at the top)
+**Set the context length** (the chosen model is shown at the top)
 
 4. **Set it up**, command first. For llama.cpp models: pick a task preset or enter how many tokens one
    request needs (input + output) and get a recommended context length (`num_ctx` in Ollama), plus
@@ -102,9 +102,10 @@ statement and a contact address.
    commands to install mlx-lm and chat with the 4-bit MLX version of the model. With mlx-lm there is no context length to
    set, as for Ollama's MLX builds, and no memory is predicted. LM Studio's MLX
    versions do need one: it refuses longer input.
-5. **More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
-   memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
-   computer; for MLX models, our measurements. Technical explanations are folded and open on click.
+
+**More details** (for those who want them): for 4K, 8K, 16K, 32K, 64K and 128K tokens, the total
+memory (model + KV cache + runtime) with the f16, q8_0 and q4_0 KV cache and whether it fits on your
+computer; for MLX models, our measurements. Technical explanations are folded and open on click.
 
 ## Mac vs Windows: the difference
 
@@ -169,7 +170,7 @@ measurement: [`experiments/`](experiments/).
 | `ollama_registry.py` | Reads model sizes and KV layouts from the Ollama registry (used to build the model list) |
 | `.github/workflows/check.yml` | Runs on every push: checks the Mac and graphics card profiles, that `docs/data/` is up to date, and `tools/check_calc.py` |
 | `experiments/` | Raw data and scripts of our measurements |
-| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on page 3 |
+| [`model_rank/`](model_rank/) | Our own model ranking (benchmark quality first, speed only as a floor), compared with llmfit's; its result is the "Our score" column on the "Find a model" page |
 | `model_rank/rank_mlxlm.py` | The same ranking for mlx-lm, with the size of each MLX file |
 | `README.zh-CN.md` | This README in Chinese |
 | `METHODOLOGY.md` | How fit, memory and ranking are computed; data sources; limitations and assumptions |

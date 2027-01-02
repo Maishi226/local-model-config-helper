@@ -6,7 +6,7 @@ const $ = (id) => document.getElementById(id);
 const state = { os: null, data: null, allModels: [], models: [], hw: null, ours: null, config: null,
                 fit: null, flAll: false, need: null, lang: "en", app: "ollama" };
 
-// ---------- page 2: the software that runs the model ----------
+// ---------- the software that runs the model ----------
 // Ollama is used until the visitor chooses. LM Studio and llama.cpp get the GGUF (llama.cpp) entries, which the memory
 // formula covers; on a Mac, LM Studio also gets the MLX versions of the models Ollama has in MLX (lmstudio_mlx). mlx-lm gets the 4-bit MLX version of each model (mlx_pick in data/models.json), treated like Ollama's
 // MLX builds: no context length to set, memory not predicted.
@@ -299,8 +299,8 @@ function renderFitList() {
   const ggufTwin = (m) => (state.allModels.find((x) => x.ctx.runner !== "mlx" && x.hf_name === m.hf_name) || {}).ollama_name;
   const ourOf = (m) => (m.runner === "mlx" && mlxLm ? mlxLm.ranked[ggufTwin(m)] : ours && ours.ranked[m.ollama_name]) || null;
   if (isWin() && isMlxLm()) {
-    $("fl-status").innerHTML = `<div class="notice">${L(`<strong>mlx-lm only runs on Macs with an Apple chip.</strong> <a href="#software">Choose other software on page 2</a>.`,
-      `<strong>mlx-lm 只能在 Apple 芯片的 Mac 上运行。</strong>请<a href="#software">在第 2 页换一个软件</a>。`)}</div>`;
+    $("fl-status").innerHTML = `<div class="notice">${L(`<strong>mlx-lm only runs on Macs with an Apple chip.</strong> <a href="#software">Choose other software</a>.`,
+      `<strong>mlx-lm 只能在 Apple 芯片的 Mac 上运行。</strong>请<a href="#software">换一个软件</a>。`)}</div>`;
     $("fl-table").innerHTML = ""; $("fl-more").classList.add("hidden");
     return;
   }
@@ -408,12 +408,12 @@ function showPage() {
   window.scrollTo(0, 0);
 }
 
-// ---------- the model chosen on page 3 (only models that fit the chosen computer) ----------
+// ---------- the model chosen in Find a model (only models that fit the chosen computer) ----------
 function fillModelSelect() {
   const select = $("model");
   const keep = select.value || recall("ctx_tool_model");
   const fits = state.fit ? state.fit.models : [];
-  // Hidden: the model is chosen on page 3 ("Select"); this only keeps the choice.
+  // Hidden: the model is chosen in Find a model ("Select"); this only keeps the choice.
   select.innerHTML = `<option value=""></option>` +
     fits.map((m) => `<option value="${esc(m.ollama_name)}">${esc(m.ollama_name)}</option>`).join("");
   if (keep && fits.some((m) => m.ollama_name === keep)) select.value = keep;
@@ -738,7 +738,7 @@ function appSteps(m, r) {
               : `<p>${L("First download a GGUF file of this model", "先下载这个模型的 GGUF 文件")}${size ? L(`, close to ${size}`, `，大小接近 ${size}`) : ""}${L(": ", "：")}${ext(hfSearch("gguf", name), L("search on Hugging Face", "在 Hugging Face 搜索"))}</p>` + p("Then run this, with the path of your file:", "然后运行这条命令，把文件名换成你下载的文件的路径：")) + copyLine(cmd) +
         `<p class="small muted"><code>-c ${n}</code> ${L("is the context length.", "就是上下文长度。")}${kv ? " " + L(`<code>-ctk</code> and <code>-ctv</code> store the KV cache as ${kv}; without them it does not fit.`, `<code>-ctk</code> 和 <code>-ctv</code> 用 ${kv} 格式存 KV 缓存，不加就放不下。`) : ""}</p>`],
       [L("Start chatting", "开始聊天"), `<p>${L("Keep that window open. When the model has loaded, open this address in your browser:", "不要关掉那个窗口。模型加载好以后，在浏览器里打开这个地址：")} ${ext("http://127.0.0.1:8080", "http://127.0.0.1:8080")}</p>` +
-        small("To stop, press Ctrl + C in the window. Next time, only do step 3.", "要停止时，在那个窗口里按 Ctrl + C。下次打开终端后，只要做第 3 步。")],
+        small("To stop, press Ctrl + C in the window. Next time, only do 3 in this list.", "要停止时，在那个窗口里按 Ctrl + C。下次打开终端后，只要做上面列表里的 3。")],
     ];
   } else {
     // uv brings its own Python, so nothing else has to be installed first. mlx-lm's own limit is 256 tokens per answer.
@@ -876,9 +876,9 @@ function commandBox(model, numCtx, kvType) {
            ? `<p class="small">${L("Then quit and reopen Ollama in the same way.", "然后同样退出并重新打开 Ollama。")}</p>` : ""}</details>`);
   const nSteps = kv ? 5 : 4;
   const again = kv
-    ? (win ? L("Type /bye to leave. Next time you only need steps 2 and 5.", "输入 /bye 退出。下次只要做第 2 步和第 5 步。")
-           : L("Type /bye to leave. Next time you only need steps 2 and 5 (and step 3 again after restarting the Mac).", "输入 /bye 退出。下次只要做第 2 步和第 5 步（重启 Mac 后还要再做第 3 步）。"))
-    : L("Type /bye to leave. Next time you only need steps 2 and 4.", "输入 /bye 退出。下次只要做第 2 步和第 4 步。");
+    ? (win ? L("Type /bye to leave. Next time you only need 2 and 5 in this list.", "输入 /bye 退出。下次只要做上面列表里的 2 和 5。")
+           : L("Type /bye to leave. Next time you only need 2 and 5 in this list (and 3 again after restarting the Mac).", "输入 /bye 退出。下次只要做上面列表里的 2 和 5（重启 Mac 后还要再做 3）。"))
+    : L("Type /bye to leave. Next time you only need 2 and 4 in this list.", "输入 /bye 退出。下次只要做上面列表里的 2 和 4。");
   return `<h4 class="cmd-title">${L(`Set it up on your ${win ? "Windows PC" : "Mac"}: ${nSteps} steps`, `在你的 ${win ? "Windows 电脑" : "Mac"} 上设置：${nSteps} 步`)}</h4>
     <ol class="setup-steps">` +
     step(L("Install Ollama", "安装 Ollama"),

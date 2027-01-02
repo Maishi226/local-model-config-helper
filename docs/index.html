@@ -31,7 +31,7 @@
   header p { margin: 0; color: var(--muted); font-size: 16px; }
   .callout { margin: 20px 0 8px; padding: 14px 16px; border-radius: 10px; background: var(--accent-soft);
              border: 1px solid #cfe0d9; }
-  .callout ol { margin: 6px 0 0; padding-left: 20px; }
+  .callout ul { margin: 6px 0 0; padding-left: 20px; }
   a { color: var(--accent); }
   .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px;
           margin-top: 18px; }
@@ -132,9 +132,7 @@
   .tabs { display: flex; gap: 8px; margin: 18px 0 4px; flex-wrap: wrap; }
   .tab { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 10px;
          border: 1px solid var(--line); background: #fff; color: var(--ink); text-decoration: none; font-weight: 600; }
-  .tab .n { font-size: 12px; color: var(--muted); font-weight: 600; }
   .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .tab.active .n { color: #dfe9e5; }
   .pager { display: flex; justify-content: space-between; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
   .pager a { text-decoration: none; }
   a.btn { display: inline-block; padding: 9px 16px; border-radius: 8px; background: var(--accent); color: #fff; font-weight: 600; }
@@ -184,7 +182,6 @@
   .tab { border: none; background: transparent; border-radius: 10px; padding: 9px 18px; color: var(--ink); font-weight: 600; transition: background .2s, box-shadow .2s; }
   .tab:hover { background: rgba(255,255,255,.5); }
   .tab.active { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12), 0 0 0 .5px rgba(0,0,0,.04); }
-  .tab .n, .tab.active .n { color: var(--muted); }
   .start { display: inline-block; padding: 12px 22px; border-radius: 12px; background: var(--accent); color: #fff; font-weight: 600; text-decoration: none; }
   .start:hover { filter: brightness(1.08); }
   #why-card ul { margin: 10px 0; padding-left: 22px; }
@@ -334,7 +331,6 @@
   .gnav .tabs { all:unset; display:flex; gap:4px; margin:0 auto; }
   .gnav .tab { all:unset; cursor:pointer; font-size:13px; color:#333336; padding:6px 12px; border-radius:980px; white-space:nowrap; }
   .gnav .tab:hover { color:var(--ink); background:rgba(0,0,0,.04); }
-  .gnav .tab .n { font-size:11px; color:var(--muted); margin-right:5px; font-weight:400; }
   .gnav .tab.active { color:var(--ink); font-weight:600; background:rgba(0,0,0,.06); }
   .gnav .langs { all:unset; display:inline-flex; gap:2px; }
   .gnav .langs button { all:unset; cursor:pointer; font-size:12px; padding:4px 9px; border-radius:980px; color:var(--muted); }
@@ -406,7 +402,7 @@
   .preset .name { font-size:19px; } header p { max-width:760px; text-wrap:balance; } header h1 { text-wrap:balance; }
   .fl .copy { white-space:nowrap; }
   @media (max-width:734px) {
-    .gnav .tab .n { display:none; } .gnav .tab { padding:6px 10px; }
+    .gnav .tab { padding:6px 10px; }
     .fl th, .fl td { padding:10px 5px; font-size:13px; } .fl .mname { font-size:15px; } .fl td.score { font-size:17px; }
     .fl .copy { padding:5px 10px; font-size:13px; }
     .gnav-in { height:auto; flex-wrap:wrap; gap:4px 10px; padding:8px 16px; } .gnav .tabs { order:3; width:100%; overflow-x:auto; margin:0; }
@@ -414,9 +410,8 @@
     .card { padding:48px 16px; } .card h2 { font-size:28px; } .sub { font-size:17px; } .os-choice button { padding:18px; font-size:20px; }
     .model-head .name { font-size:28px; } }
   .gnav-in { gap:14px; } .gnav .tabs { gap:2px; } .gnav .tab { padding:6px 10px; } .gnav .langs { flex:none; } .gnav .langs button { white-space:nowrap; }
-  @media (max-width:1000px) { .gnav .tab .n { display:none; } }
   @media (min-width:735px) and (max-width:860px) { .gnav-in { gap:8px; padding:0 14px; } .gnav .tab { padding:6px; font-size:12px; } .gnav .brand { font-size:13px; } }
-  /* page 2: software cards */
+  /* software cards */
   .sw-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   .sw { background:#fff; border:2px solid transparent; border-radius:18px; padding:26px; display:flex; flex-direction:column; }
   .sw.chosen { border-color:var(--accent); }
@@ -435,10 +430,10 @@
 <body>
 <div class="gnav"><div class="gnav-in"><a class="brand" href="#why"><span class="en">Local Model Config Helper</span><span class="zh">本地模型配置助手</span></a>
 <nav class="tabs" aria-label="Pages">
-    <a class="tab" id="tab-why" href="#why"><span class="n"><span class="en">Page 1</span><span class="zh">第 1 页</span></span><span class="en">Why a local model?</span><span class="zh">为什么用本地模型</span></a>
-    <a class="tab" id="tab-software" href="#software"><span class="n"><span class="en">Page 2</span><span class="zh">第 2 页</span></span><span class="en">Choose software</span><span class="zh">选软件</span></a>
-    <a class="tab" id="tab-find" href="#find"><span class="n"><span class="en">Page 3</span><span class="zh">第 3 页</span></span><span class="en">Find a model</span><span class="zh">找模型</span></a>
-    <a class="tab" id="tab-tune" href="#tune"><span class="n"><span class="en">Page 4</span><span class="zh">第 4 页</span></span><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
+    <a class="tab" id="tab-why" href="#why"><span class="en">Why a local model?</span><span class="zh">为什么用本地模型</span></a>
+    <a class="tab" id="tab-software" href="#software"><span class="en">Choose software</span><span class="zh">选软件</span></a>
+    <a class="tab" id="tab-find" href="#find"><span class="en">Find a model</span><span class="zh">找模型</span></a>
+    <a class="tab" id="tab-tune" href="#tune"><span class="en">Set the context length</span><span class="zh">设置上下文长度</span></a>
   </nav>
 <div class="langs" role="group" aria-label="Language / 语言">
     <button type="button" data-lang="en">EN</button><button type="button" data-lang="zh-CN">中文</button>
@@ -453,7 +448,7 @@
 
   <div class="error hidden" id="load-error"></div>
 
-  <!-- Page 1: why a local model, privacy statement, contact -->
+  <!-- why a local model, privacy statement, contact -->
   <div id="page-why" class="hidden">
   <section class="card" id="why-card">
     <h2><span class="en">Why a local model?</span><span class="zh">为什么用本地模型？</span></h2>
@@ -461,16 +456,16 @@
   </section>
   <div class="callout">
     <strong class="en">How it works</strong><strong class="zh">怎么用</strong>
-    <ol class="en">
-      <li><strong>Page 2:</strong> choose the software that will run the model.</li>
-      <li><strong>Page 3:</strong> choose your computer, then select a model that fits.</li>
-      <li><strong>Page 4:</strong> pick your task and follow the steps to set it up.</li>
-    </ol>
-    <ol class="zh">
-      <li><strong>第 2 页：</strong>选择用来运行模型的软件。</li>
-      <li><strong>第 3 页：</strong>选择你的电脑，再选一个装得下的模型。</li>
-      <li><strong>第 4 页：</strong>选择你的任务，按步骤完成设置。</li>
-    </ol>
+    <ul class="en">
+      <li><a href="#software"><strong>Choose software:</strong></a> choose the software that will run the model.</li>
+      <li><a href="#find"><strong>Find a model:</strong></a> choose your computer, then select a model that fits.</li>
+      <li><a href="#tune"><strong>Set the context length:</strong></a> pick your task and follow the steps to set it up.</li>
+    </ul>
+    <ul class="zh">
+      <li><a href="#software"><strong>选软件：</strong></a>选择用来运行模型的软件。</li>
+      <li><a href="#find"><strong>找模型：</strong></a>选择你的电脑，再选一个装得下的模型。</li>
+      <li><a href="#tune"><strong>设置上下文长度：</strong></a>选择你的任务，按步骤完成设置。</li>
+    </ul>
   </div>
   <p style="margin:18px 0 0"><a class="start" href="#software"><span class="en">Get started &rarr;</span><span class="zh">开始 &rarr;</span></a></p>
   <section class="card" id="privacy-card">
@@ -485,11 +480,11 @@
   </section>
   </div><!-- /page-why -->
 
-  <!-- Page 2: the software that runs the model -->
+  <!-- the software that runs the model -->
   <div id="page-software" class="hidden">
   <section class="card" id="software-card">
     <h2><span class="step">1</span><span class="en">Choose the software</span><span class="zh">选择运行模型的软件</span></h2>
-    <p class="sub"><span class="en">A model is only a file. You need software to run it. All four are free. Page 4 then shows you how to set up your model in the one you choose.</span><span class="zh">模型只是一个文件，要用软件才能运行。这四个都可以免费用。选好以后，第 4 页会教你在这个软件里完成设置。</span></p>
+    <p class="sub"><span class="en">A model is only a file. You need software to run it. All four are free. <strong>Set the context length</strong> then shows you how to set up your model in the one you choose.</span><span class="zh">模型只是一个文件，要用软件才能运行。这四个都可以免费用。选好以后，<strong>设置上下文长度</strong>页面会教你在这个软件里完成设置。</span></p>
     <div class="sw-grid" id="sw-grid">
       <article class="sw" data-sw="lmstudio">
         <div class="sw-kind"><span class="en">Has a window interface</span><span class="zh">有窗口界面</span></div>
@@ -510,7 +505,7 @@
         <dl>
           <dt><span class="en">How it works</span><span class="zh">用法</span></dt><dd><span class="en"><code>ollama run</code> and a model name. A model you do not have yet is downloaded automatically.</span><span class="zh"><code>ollama run</code> 加模型名，没有的模型会自动下载。</span></dd>
           <dt><span class="en">Good</span><span class="zh">优点</span></dt><dd><span class="en">Simple commands, and many tools can connect to it directly.</span><span class="zh">命令简单，很多工具都能直接连接它。</span></dd>
-          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">With less than 24 GB of graphics memory, the default context length is only 4K, which is easy to miss. Page 4 helps you set it.</span><span class="zh">显存不到 24 GB 时，默认上下文只有 4K，很容易忽略。第 4 页会教你设置。</span></dd>
+          <dt><span class="en">Less good</span><span class="zh">缺点</span></dt><dd><span class="en">With less than 24 GB of graphics memory, the default context length is only 4K, which is easy to miss. <strong>Set the context length</strong> helps you set it.</span><span class="zh">显存不到 24 GB 时，默认上下文只有 4K，很容易忽略。<strong>设置上下文长度</strong>页面会教你设置。</span></dd>
         </dl>
         <div class="sw-foot"><button type="button" data-app="ollama" aria-pressed="false"><span class="en">Use Ollama &rarr;</span><span class="zh">用 Ollama &rarr;</span></button>
           <a href="https://ollama.com/" target="_blank" rel="noopener"><span class="en">Official website</span><span class="zh">官网</span> &#8599;</a></div>
@@ -613,11 +608,11 @@
   </div>
 
   <div id="page-tune" class="hidden">
-  <!-- The model chosen on page 3 -->
+  <!-- The model chosen in Find a model -->
   <section class="card model-head" id="model-card">
     <div class="hidden" id="model-head"></div>
     <div class="app-line" id="app-line"></div>
-    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model on <a href="#find">page 3</a> first.</span><span class="zh">请先在<a href="#find">第 3 页</a>选择你的电脑和一个模型。</span></p>
+    <p class="muted hidden" id="model-none"><span class="en">Choose your computer and a model in <a href="#find">Find a model</a> first.</span><span class="zh">请先在<a href="#find">找模型</a>里选择你的电脑和一个模型。</span></p>
     <select id="model" aria-label="Model" hidden><option value=""></option></select>
   </section>
 
@@ -675,7 +670,7 @@
 
   <!-- 4. Details -->
   <section class="card hidden" id="plan-card">
-    <h2><span class="step">5</span><span class="en">More details: memory by context length</span><span class="zh">更多信息：各上下文长度需要的内存</span></h2>
+    <h2><span class="en">More details: memory by context length</span><span class="zh">更多信息：各上下文长度需要的内存</span></h2>
     <p class="sub"><span class="en">For those who want to know more. You do not need this to set up the model.</span><span class="zh">想了解更多的话可以看这里；设置模型不需要看这些。</span></p>
     <details class="learn" id="plan-more"><summary><span class="en">Show the memory table</span><span class="zh">展开内存表</span></summary>
     <div class="facts plan-facts" id="plan-sub"></div>
@@ -772,7 +767,7 @@
     <span class="zh">完全在你的浏览器里运行。内存数字是对 llama.cpp（GGUF）模型的估算（模型 + KV 缓存 + 运行开销，KV 预算留 10% 余量），按 Mac 内存或显卡显存的约 74% 计算（只在一台 16 GB 的 M4 Mac 上实测过，没有测试过 Windows 电脑）。没有独立显卡的电脑按普通内存减去留给 Windows 的 5 或 6 GB 计算。MLX 的内存不做预测。没有测试长输入时的回答质量。<a href="https://github.com/Maishi226/local-model-config-helper" target="_blank" rel="noopener">源代码和数据</a>。</span>
   </footer>
 </main>
-<script src="calc.js?v=2027-01-01f"></script>
-<script src="app.js?v=2027-01-01f"></script>
+<script src="calc.js?v=2027-01-02a"></script>
+<script src="app.js?v=2027-01-02a"></script>
 </body>
 </html>

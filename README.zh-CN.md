@@ -42,22 +42,23 @@ Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）�
 
 ## 四个页面
 
-**第 1 页 · 为什么用本地模型**：本地模型的好处和要注意的地方、网站怎么用、隐私声明和联系方式。
+**为什么用本地模型**：本地模型的好处和要注意的地方、网站怎么用、隐私声明和联系方式。
 
-**第 2 页 · 选软件**
+**选软件**
 
-1. **用来运行模型的软件**：LM Studio（新手推荐）、Ollama、llama.cpp 或 mlx-lm（仅限 Mac），并写明各自适合谁。选了哪个，第 4 页就显示哪个的步骤；没选时默认用 Ollama。
+1. **用来运行模型的软件**：LM Studio（新手推荐）、Ollama、llama.cpp 或 mlx-lm（仅限 Mac），并写明各自适合谁。选了哪个，“设置上下文长度”页就显示哪个的步骤；没选时默认用 Ollama。
 
-**第 3 页 · 找模型**
+**找模型**
 
 2. **你的电脑**：先选 **Mac** 或 **Windows**（一开始都不选）。Mac 选芯片和内存大小；Windows 先选 NVIDIA 或 AMD，再选台式或笔记本、显卡型号和显存；或选“没有独立显卡”，再选 DDR4 或 DDR5 和内存大小。不确定的话，点链接会弹出窗口教你怎么查（Mac 看“关于本机”，Windows 看任务管理器）。页面会显示内存、GPU 能用多少（约 74%，见“主要局限”）和内存带宽，每一项都注明来源。
-3. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）；用 Ollama 以外的软件时，Mac 上也只列这 129 个（LM Studio 另外加 12 个 MLX 版本；mlx-lm 只列其中 114 个有 4-bit MLX 版本、而且它支持的）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入第 4 页。
+3. **你的电脑装得下的模型**：主流发布方（Qwen、Llama、Gemma、DeepSeek、Mistral、Phi、gpt-oss、Granite 等）的模型，要求能完全放在这台电脑的 GPU 上、并至少放得下 4K token 的上下文，按这台电脑上**我们的评分**排序（以榜单质量为主，速度只在太慢时扣分，见 [`model_rank/`](model_rank/README.zh-CN.md)）。Windows 上只列 129 个 llama.cpp 条目（MLX 只能在 Mac 上运行）；用 Ollama 以外的软件时，Mac 上也只列这 129 个（LM Studio 另外加 12 个 MLX 版本；mlx-lm 只列其中 114 个有 4-bit MLX 版本、而且它支持的）。每一行显示精确的下载大小和最长能放的上下文。**下载哪个由你决定**；网页自己从不下载模型。点某一行的**选择**，就会带着这个模型进入“设置上下文长度”页。
 
-**第 4 页 · 设置上下文长度**（页面最上面显示你选的模型）
+**设置上下文长度**（页面最上面显示你选的模型）
 
 4. **设置**，命令放在最前面。llama.cpp 模型：选一个任务类型，或填一次请求需要多少 token（输入 + 输出），就会得到推荐的上下文长度（Ollama 里叫 `num_ctx`），以及**一条命令**：粘贴到“终端”（Mac）或 PowerShell（Windows）里运行，它会检查 Ollama 是否已安装并在运行，下载模型，再生成一个设好这个 num_ctx 的副本（例如 `qwen3:8b-16k`）。这条命令不会改 Ollama 本身的设置：如果推荐需要 q8_0 或 q4_0 KV 缓存，网页会提示，并给出手动步骤。MLX 模型什么都不用设：不需要设置上下文长度（但长输入仍然占内存、花时间，页面会提醒），页面直接给出命令（只下载模型）（见 [方法说明](METHODOLOGY.zh-CN.md#局限)）。
    用 **LM Studio**、**llama.cpp** 或 **mlx-lm** 时，页面会教你在那个软件里设置推荐的长度：LM Studio 里模型的 Context Length 设置、一条带 `-c` 的 `llama-server` 命令，或安装 mlx-lm、并用模型的 4-bit MLX 版本聊天的命令。用 mlx-lm 时和 Ollama 的 MLX 版本一样，不用设置上下文长度，也不预测内存。LM Studio 的 MLX 版本则需要设置：输入超过设置的长度，它会拒绝。
-5. **更多信息**（想了解的人再看）：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及你的电脑放不放得下；MLX 模型则显示我们的实测数据。技术性的说明都折叠起来，点开才显示。
+
+**更多信息**（想了解的人再看）：4K、8K、16K、32K、64K、128K token 时，分别用 f16、q8_0、q4_0 KV 缓存的总内存（模型 + KV 缓存 + 运行开销），以及你的电脑放不放得下；MLX 模型则显示我们的实测数据。技术性的说明都折叠起来，点开才显示。
 
 ## Mac 和 Windows 有什么差别
 
@@ -106,7 +107,7 @@ Ollama 用两种方式运行模型：MLX（苹果的引擎，只在 Mac 上）�
 | `ollama_registry.py` | 从 Ollama 官方仓库读取模型大小和 KV 结构（用于生成模型列表） |
 | `.github/workflows/check.yml` | 每次 push 自动运行：检查 Mac 和显卡配置文件、`docs/data/` 是否最新，以及 `tools/check_calc.py` |
 | [`experiments/`](experiments/README.zh-CN.md) | 实验的原始数据和脚本 |
-| [`model_rank/`](model_rank/README.zh-CN.md) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是第 3 页的“我们的评分”一列 |
+| [`model_rank/`](model_rank/README.zh-CN.md) | 我们自己的模型排名（以榜单质量为主，速度只作门槛），并与 llmfit 的排名对比；结果就是“找模型”页的“我们的评分”一列 |
 | `model_rank/rank_mlxlm.py` | mlx-lm 的同一套排名，用每个 MLX 文件的大小 |
 | `METHODOLOGY.md`、`METHODOLOGY.zh-CN.md` | 怎么判断装不装得下、怎么算内存和排序；数据来源；局限和假设 |
 | `LICENSE`、`THIRD_PARTY_NOTICES.md` | MIT 协议；llmfit 和 whichllm 相关内容的版权声明 |
